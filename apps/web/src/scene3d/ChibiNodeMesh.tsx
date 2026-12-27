@@ -332,6 +332,7 @@ export function ChibiNodeMesh({
         position={[0, dim.height + (node.type === 'loop' ? 0.92 : 0.72), 0]}
         center
         distanceFactor={19}
+        zIndexRange={[10, 0]}
       >
         <div
           className="pointer-events-auto flex items-center gap-1.5 rounded-2xl border px-2.5 py-1 shadow-sm select-none whitespace-nowrap transition-transform"

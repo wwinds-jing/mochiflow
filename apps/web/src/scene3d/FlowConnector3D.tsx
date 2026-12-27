@@ -86,7 +86,12 @@ export function FlowConnector3D({
       </mesh>
 
       {(branchLabel || hovered) && (
-        <Html position={[midpoint.x, midpoint.y + 0.3, midpoint.z]} center distanceFactor={20}>
+        <Html
+          position={[midpoint.x, midpoint.y + 0.3, midpoint.z]}
+          center
+          distanceFactor={20}
+          zIndexRange={[10, 0]}
+        >
           <div
             className="pointer-events-auto flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold shadow-sm whitespace-nowrap"
             style={{

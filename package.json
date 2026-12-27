@@ -7,6 +7,7 @@
     "dev:web": "pnpm --filter @mochiflow/web dev",
     "dev:api": "pnpm --filter @mochiflow/api dev",
     "build": "pnpm -r --workspace-concurrency=1 build",
+    "build:deploy": "pnpm build && rm -rf deploy/web/dist && cp -r apps/web/dist deploy/web/dist",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
