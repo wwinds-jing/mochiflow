@@ -1,3 +1,4 @@
+import type { RefObject } from 'react';
 import { useMemo, useRef, useState } from 'react';
 import { Html, RoundedBox } from '@react-three/drei';
 import { useThree, type ThreeEvent } from '@react-three/fiber';
@@ -24,6 +25,7 @@ export interface ChibiNodeMeshProps {
   onQuickAdd: (afterNodeId: string) => void;
   onWireClick: (nodeId: string) => void;
   onConnectTarget: (targetNodeId: string) => void;
+  htmlPortalRef?: RefObject<HTMLDivElement | null>;
 }
 
 const GROUND_PLANE = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -122,6 +124,7 @@ export function ChibiNodeMesh({
   onQuickAdd,
   onWireClick,
   onConnectTarget,
+  htmlPortalRef,
 }: ChibiNodeMeshProps) {
   const { gl, invalidate } = useThree();
   const [hovered, setHovered] = useState(false);
@@ -333,6 +336,7 @@ export function ChibiNodeMesh({
         center
         distanceFactor={19}
         zIndexRange={[10, 0]}
+        portal={htmlPortalRef as RefObject<HTMLElement>}
       >
         <div
           className="pointer-events-auto flex items-center gap-1.5 rounded-2xl border px-2.5 py-1 shadow-sm select-none whitespace-nowrap transition-transform"

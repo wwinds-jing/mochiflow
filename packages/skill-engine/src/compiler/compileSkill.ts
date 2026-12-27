@@ -261,19 +261,47 @@ export function compileSkill(project: SkillProject): CompileResult {
 
   const totalSteps = stepCounter - 1;
 
-  // Identify direct branch targets to add branch-isolation hints
+  // Identify exclusive branch nodes (multi-hop reachability per condition) for branch isolation
+  const nodeMap = new Map<string, SkillNode>(graph.nodes.map((n) => [n.id, n]));
+  const adj = new Map<string, string[]>();
+  for (const node of graph.nodes) {
+    adj.set(
+      node.id,
+      graph.edges.filter((e) => e.source === node.id && nodeMap.has(e.target)).map((e) => e.target),
+    );
+  }
+  const collectReachable = (startId: string): Set<string> => {
+    const visited = new Set<string>();
+    const stack = [startId];
+    while (stack.length > 0) {
+      const current = stack.pop();
+      if (!current || visited.has(current)) continue;
+      visited.add(current);
+      for (const next of adj.get(current) ?? []) {
+        if (!visited.has(next)) stack.push(next);
+      }
+    }
+    return visited;
+  };
   const branchTargetIds = new Set<string>();
   for (const node of orderedNodes) {
-    if (node.type === 'condition') {
-      const targets = new Set<string>();
-      for (const edge of graph.edges) {
-        if (edge.source === node.id) {
-          targets.add(edge.target);
-        }
-      }
-      if (targets.size >= 2) {
-        for (const t of targets) {
-          branchTargetIds.add(t);
+    if (node.type !== 'condition') continue;
+    const targets = [
+      ...new Set(graph.edges.filter((e) => e.source === node.id).map((e) => e.target)),
+    ];
+    if (targets.length < 2) continue;
+    const reachableByBranch = targets.map((t) => collectReachable(t));
+    for (let i = 0; i < targets.length; i++) {
+      const own = reachableByBranch[i];
+      if (!own) continue;
+      for (const candidateId of own) {
+        const candidateNode = nodeMap.get(candidateId);
+        if (!candidateNode || candidateNode.type === 'end') continue;
+        const sharedWithSibling = reachableByBranch.some(
+          (other, j) => j !== i && other.has(candidateId),
+        );
+        if (!sharedWithSibling) {
+          branchTargetIds.add(candidateId);
         }
       }
     }
@@ -350,6 +378,7 @@ export function compileSkill(project: SkillProject): CompileResult {
       lines.push(s.handshakeIntro);
       handshakeItems.forEach((item, idx) => lines.push(`${idx + 1}. ${item}`));
       lines.push(s.handshakeForbid);
+      lines.push(`**${s.handshakeStopLine}**`);
       lines.push('</strict_handshake>');
     } else {
       lines.push(`## ${s.sectionHandshakeHeading}`);
@@ -357,6 +386,7 @@ export function compileSkill(project: SkillProject): CompileResult {
       handshakeItems.forEach((item, idx) => lines.push(`${idx + 1}. ${item}`));
       lines.push('');
       lines.push(`**${s.handshakeForbid}**`);
+      lines.push(`**${s.handshakeStopLine}**`);
     }
     lines.push('');
   }
@@ -373,7 +403,7 @@ export function compileSkill(project: SkillProject): CompileResult {
     ? s.loopSafetyRule
     : s.loopSafetyRule.replace(/`?<break_condition>`?/g, 'break condition');
 
-  const rulesList = [approvalRule, loopSafetyClean, s.exceptionRule];
+  const rulesList = [approvalRule, loopSafetyClean, s.exceptionRule, s.languageLockRule];
 
   if (isXml) {
     lines.push('<operating_rules>');
@@ -422,6 +452,7 @@ export function compileSkill(project: SkillProject): CompileResult {
           `- **${s.labelMissingInput}**: ${safeText(node.data.missingInputStrategy.trim())}`,
         );
       }
+      body.push(`- **${s.inlineWaitForInput}**`);
       if (nextStepId) {
         body.push(
           `- ${isBranchTarget ? s.labelBranchIsolation(nextStepId) : s.labelNextStep(nextStepId)}`,
@@ -450,6 +481,9 @@ export function compileSkill(project: SkillProject): CompileResult {
       }
       if (node.data.expectedOutput?.trim()) {
         body.push(`- **${s.labelExpectedOutput}**: ${safeText(node.data.expectedOutput.trim())}`);
+      }
+      if (checkpoint) {
+        body.push(`- **${s.inlineCheckpointPause}**`);
       }
       if (nextStepId) {
         body.push(
@@ -515,6 +549,7 @@ export function compileSkill(project: SkillProject): CompileResult {
         lines.push(
           `  <loop id="${sid}" title="${escapeXmlAttr(node.title)}" max_iterations="${maxIter}"${nextAttr}>`,
         );
+        lines.push(`    - **${s.inlineLoopReminder(maxIter)}**`);
         for (const subStep of node.data.steps) {
           const subSid = stepIdMap[subStep.id] ?? subStep.id;
           if (subStep.type === 'ask_input') {
@@ -530,6 +565,12 @@ export function compileSkill(project: SkillProject): CompileResult {
             if (subStep.example?.trim()) {
               lines.push(`      - **${s.labelExample}**: ${safeText(subStep.example.trim())}`);
             }
+            if (subStep.missingInputStrategy?.trim()) {
+              lines.push(
+                `      - **${s.labelMissingInput}**: ${safeText(subStep.missingInputStrategy.trim())}`,
+              );
+            }
+            lines.push(`      - **${s.inlineWaitForInput}**`);
             lines.push('    </step>');
           } else {
             const subCheckpoint = getEffectiveApproval(settings, subStep.requireApproval);
@@ -550,6 +591,9 @@ export function compileSkill(project: SkillProject): CompileResult {
                 `      - **${s.labelExpectedOutput}**: ${safeText(subStep.expectedOutput.trim())}`,
               );
             }
+            if (subCheckpoint) {
+              lines.push(`      - **${s.inlineCheckpointPause}**`);
+            }
             lines.push('    </step>');
           }
         }
@@ -562,6 +606,7 @@ export function compileSkill(project: SkillProject): CompileResult {
         lines.push(
           `### STEP ${sid} [${s.stepTypeLoop} - ${s.labelLoopHeader(maxIter)}]: ${node.title}`,
         );
+        lines.push(`- **${s.inlineLoopReminder(maxIter)}**`);
         for (const subStep of node.data.steps) {
           const subSid = stepIdMap[subStep.id] ?? subStep.id;
           if (subStep.type === 'ask_input') {
@@ -573,12 +618,28 @@ export function compileSkill(project: SkillProject): CompileResult {
                 `  - ${s.labelInputsToCollect}: ${subStep.inputFields.map((f) => f.label).join(', ')}`,
               );
             }
+            if (subStep.example?.trim()) {
+              lines.push(`  - ${s.labelExample}: ${subStep.example.trim()}`);
+            }
+            if (subStep.missingInputStrategy?.trim()) {
+              lines.push(`  - ${s.labelMissingInput}: ${subStep.missingInputStrategy.trim()}`);
+            }
+            lines.push(`  - **${s.inlineWaitForInput}**`);
           } else {
             const subCheckpoint = getEffectiveApproval(settings, subStep.requireApproval);
             const cpLabel = subCheckpoint ? ` - ${s.checkpointBadge}` : '';
             lines.push(
               `- **${subSid} [${s.stepTypeAiAction}${cpLabel}] — ${subStep.title}**: ${subStep.instruction.trim()}`,
             );
+            if (subStep.qualityCriteria?.trim()) {
+              lines.push(`  - ${s.labelQualityCriteria}: ${subStep.qualityCriteria.trim()}`);
+            }
+            if (subStep.expectedOutput?.trim()) {
+              lines.push(`  - ${s.labelExpectedOutput}: ${subStep.expectedOutput.trim()}`);
+            }
+            if (subCheckpoint) {
+              lines.push(`  - **${s.inlineCheckpointPause}**`);
+            }
           }
         }
         lines.push(

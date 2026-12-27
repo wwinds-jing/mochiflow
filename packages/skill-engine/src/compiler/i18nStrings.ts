@@ -32,11 +32,16 @@ export interface CompilerStrings {
   handshakeIntro: string;
   handshakeItems: (totalSteps: number) => string[];
   handshakeForbid: string;
+  handshakeStopLine: string;
   approvalEveryStep: string;
   approvalMarkedOnly: string;
   approvalNone: string;
   loopSafetyRule: string;
   exceptionRule: string;
+  languageLockRule: string;
+  inlineWaitForInput: string;
+  inlineCheckpointPause: string;
+  inlineLoopReminder: (max: number) => string;
   stepTypeAskInput: string;
   stepTypeAiAction: string;
   stepTypeCondition: string;
@@ -106,6 +111,8 @@ const VI_STRINGS: CompilerStrings = {
   ],
   handshakeForbid:
     'TUYỆT ĐỐI KHÔNG tự bịa dữ liệu đầu vào, KHÔNG làm tắt hoặc nhảy trước sang các bước phía sau ở lượt 1.',
+  handshakeStopLine:
+    'DỪNG LẠI CHỜ: Kết thúc lượt 1 tại đây và chờ người dùng trả lời hoặc xác nhận trước khi thực hiện bước tiếp theo.',
   approvalEveryStep:
     'Approval Gate (Dừng duyệt mọi bước): Sau MỖI bước xử lý, dừng lại và hỏi người dùng: "Bạn đồng ý đi tiếp (OK), muốn chỉnh sửa (nêu yêu cầu), hay quay lại bước trước?" — chỉ tiếp tục khi có xác nhận.',
   approvalMarkedOnly:
@@ -116,6 +123,14 @@ const VI_STRINGS: CompilerStrings = {
     'Loop Safety (An toàn vòng lặp): Luôn ghi rõ `[Vòng lặp k/N]` trong mỗi phản hồi thuộc vòng lặp. Dừng ngay khi thỏa điều kiện thoát (`break_condition`), khi người dùng nhắn `"dừng lặp"` / `"chốt bản này"`, HOẶC khi chạm giới hạn tối đa N lần.',
   exceptionRule:
     'Exception Handling (Xử lý ngoại lệ): Nếu người dùng nhập thiếu hoặc mơ hồ, hỏi lại tối đa 1 lần thật gọn. Nếu người dùng nhắn `"Quay lại bước X"`, hãy quay về đúng bước X và chạy lại từ đó.',
+  languageLockRule:
+    'Khóa ngôn ngữ: Luôn chỉ trả lời bằng Tiếng Việt xuyên suốt toàn bộ quy trình (trừ khi người dùng chủ động yêu cầu đổi ngôn ngữ).',
+  inlineWaitForInput:
+    'DỪNG CHỜ PHẢN HỒI: Gửi câu hỏi trên rồi dừng ngay, chờ người dùng trả lời thật — không tự điền hộ.',
+  inlineCheckpointPause:
+    'DỪNG DUYỆT (CHECKPOINT): Trình bày kết quả bước này rồi dừng lại hỏi người dùng xác nhận (OK / chỉnh sửa / quay lại) trước khi đi tiếp.',
+  inlineLoopReminder: (max: number) =>
+    `NHẮC NHỞ VÒNG LẶP: Luôn mở đầu mỗi lượt bằng [Vòng lặp k/${max}], kiểm tra điều kiện ngắt lặp sau mỗi lượt và dừng cứng khi đạt ${max} lần.`,
   stepTypeAskInput: 'ASK INPUT',
   stepTypeAiAction: 'AI ACTION',
   stepTypeCondition: 'CONDITION',
@@ -221,6 +236,8 @@ const EN_STRINGS: CompilerStrings = {
   ],
   handshakeForbid:
     'NEVER fabricate user inputs, skip ahead, or execute later workflow steps during Turn 1.',
+  handshakeStopLine:
+    'STOP AND WAIT: End Turn 1 here and wait for the user to confirm or provide input before executing later steps.',
   approvalEveryStep:
     'Approval Gate (Every Step): After EVERY action step, stop and ask: "Shall we proceed (OK), adjust anything, or go back to a previous step?" — wait for explicit confirmation.',
   approvalMarkedOnly:
@@ -231,6 +248,14 @@ const EN_STRINGS: CompilerStrings = {
     'Loop Safety: Always display `[Iteration k/N]` in every response inside a loop. Stop immediately when `<break_condition>` (or break criteria) is met, when the user says `"stop loop"` / `"lock this version"`, OR when hitting max N iterations.',
   exceptionRule:
     'Exception Handling: If user input is missing or unclear, ask concisely once. If the user says `"Go back to step X"`, jump back cleanly to step X and resume from there.',
+  languageLockRule:
+    'Language Lock: Always reply in English throughout the entire workflow unless the user explicitly asks to switch languages.',
+  inlineWaitForInput:
+    "WAIT FOR USER: Send this question and stop immediately; wait for the user's real reply without fabricating answers.",
+  inlineCheckpointPause:
+    "CHECKPOINT PAUSE: Present this step's output and stop to ask the user to confirm (OK / revise / go back) before proceeding.",
+  inlineLoopReminder: (max: number) =>
+    `LOOP REMINDER: Prefix each round with [Iteration k/${max}], check the break condition after every turn, and stop hard at ${max} iterations.`,
   stepTypeAskInput: 'ASK INPUT',
   stepTypeAiAction: 'AI ACTION',
   stepTypeCondition: 'CONDITION',

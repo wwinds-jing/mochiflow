@@ -45,7 +45,7 @@ export const brandConfig: BrandConfig = {
       borderSubtle: '#EFE6DA',
       inkPrimary: '#2D2A32',
       inkSecondary: '#5C5566',
-      accentPrimary: '#7C6AE6',
+      accentPrimary: '#6551D6',
       nodes: {
         start: '#A7F3D0',
         ask_input: '#BAE6FD',

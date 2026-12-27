@@ -37,10 +37,12 @@ describe('brandConfig', () => {
   });
 
   it('meets WCAG 2.1 AA contrast ratios (>= 4.5:1) for light palette text', () => {
-    const { inkPrimary, inkSecondary, bgCanvas, surface } = brandConfig.palette.light;
+    const { inkPrimary, inkSecondary, bgCanvas, surface, accentPrimary } =
+      brandConfig.palette.light;
 
     expect(contrastRatio(inkPrimary, bgCanvas)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(inkPrimary, surface)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(inkSecondary, bgCanvas)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#FFFFFF', accentPrimary)).toBeGreaterThanOrEqual(4.5);
   });
 });

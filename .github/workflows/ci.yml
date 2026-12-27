@@ -38,3 +38,9 @@ jobs:
 
       - name: Test
         run: pnpm test
+
+      - name: Playbook Eval Gate
+        run: node scripts/eval/run-eval-kit.mjs --iteration=2 --no-write
+
+      - name: Format Check
+        run: pnpm format:check
