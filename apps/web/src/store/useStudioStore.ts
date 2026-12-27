@@ -2,18 +2,23 @@ import { create } from 'zustand';
 import {
   ENGINE_SCHEMA_VERSION,
   createDefaultSettings,
+  createPlaytestSession,
   getStarterTemplateById,
+  stepPlaytest,
   validateSkillGraph,
   type ConditionBranch,
   type CoreNodeType,
   type LoopSubStep,
   type OutputLanguage,
+  type PlaytestAction,
+  type PlaytestState,
   type SkillGraph,
   type SkillNode,
   type SkillProject,
   type SkillSettings,
   type ValidationResult,
 } from '@mochiflow/skill-engine';
+import { evaluateNewBadges, type BadgeCode } from '../badges/badges.js';
 import type { UiLanguage } from '../i18n/index.js';
 import { snapToGrid } from '../scene3d/sceneUtils.js';
 import {
@@ -24,7 +29,7 @@ import {
   savePreferences,
   saveProject as saveStoredProject,
 } from '../storage/projectStorage.js';
-import { playCozySfx } from '../utils/sfx.js';
+import { playCozySfx, prefersReducedMotion } from '../utils/sfx.js';
 
 export type ActivePanel = 'inspector' | 'settings' | 'preview' | null;
 
@@ -279,6 +284,18 @@ export interface StudioState {
   hydrated: boolean;
   dragSnapshot: SkillGraph | null;
 
+  // Wave 3: Gameplay, Handoff, Onboarding, Badges, Mobile
+  playtest: PlaytestState | null;
+  isForging: boolean;
+  handoffOpen: boolean;
+  templateGalleryOpen: boolean;
+  badgesOpen: boolean;
+  onboardingOpen: boolean;
+  onboardingSeen: boolean;
+  unlockedBadges: BadgeCode[];
+  recentBadgeToast: BadgeCode | null;
+  mobileViewMode: 'cards' | 'map';
+
   hydrateFromStorage: () => Promise<void>;
   selectProject: (id: string) => void;
   createBlankProject: () => void;
@@ -321,6 +338,20 @@ export interface StudioState {
   setRenderMode: (mode: '3d' | '2d', fallbackReason?: string | null) => void;
   toggleSound: () => void;
   setActivePanel: (panel: ActivePanel) => void;
+
+  // Wave 3 actions
+  startPlaytest: () => void;
+  dispatchPlaytest: (action: PlaytestAction) => void;
+  stopPlaytest: () => void;
+  startGenerateFlow: () => void;
+  finishGenerateFlow: () => void;
+  closeHandoff: () => void;
+  setTemplateGalleryOpen: (open: boolean) => void;
+  setBadgesOpen: (open: boolean) => void;
+  setOnboardingOpen: (open: boolean) => void;
+  markOnboardingSeen: () => void;
+  dismissBadgeToast: () => void;
+  setMobileViewMode: (mode: 'cards' | 'map') => void;
 }
 
 const initialProject = makeDefaultInitialProject('vi');
@@ -365,6 +396,17 @@ export const useStudioStore = create<StudioState>((set, get) => {
     hydrated: false,
     dragSnapshot: null,
 
+    playtest: null,
+    isForging: false,
+    handoffOpen: false,
+    templateGalleryOpen: false,
+    badgesOpen: false,
+    onboardingOpen: false,
+    onboardingSeen: false,
+    unlockedBadges: [],
+    recentBadgeToast: null,
+    mobileViewMode: 'cards',
+
     hydrateFromStorage: async () => {
       const [storedProjects, prefs] = await Promise.all([listProjects(), loadPreferences()]);
       let active = storedProjects.find((p) => p.id === prefs.activeProjectId) ?? storedProjects[0];
@@ -376,6 +418,7 @@ export const useStudioStore = create<StudioState>((set, get) => {
         await saveStoredProject(active);
       }
 
+      const onboardingSeen = Boolean(prefs.onboardingSeen);
       set((state) => ({
         projects,
         activeProject: active,
@@ -383,6 +426,9 @@ export const useStudioStore = create<StudioState>((set, get) => {
         uiLang: prefs.uiLang,
         soundEnabled: prefs.soundEnabled,
         renderMode: state.webglFallbackReason ? '2d' : (prefs.renderMode ?? state.renderMode),
+        onboardingSeen,
+        onboardingOpen: !onboardingSeen,
+        unlockedBadges: prefs.unlockedBadges ?? [],
         hydrated: true,
         past: [],
         future: [],
@@ -1008,6 +1054,8 @@ export const useStudioStore = create<StudioState>((set, get) => {
         uiLang: lang,
         soundEnabled: state.soundEnabled,
         renderMode: state.renderMode,
+        onboardingSeen: state.onboardingSeen,
+        unlockedBadges: state.unlockedBadges,
       });
     },
 
@@ -1022,6 +1070,8 @@ export const useStudioStore = create<StudioState>((set, get) => {
         uiLang: state.uiLang,
         soundEnabled: state.soundEnabled,
         renderMode: mode,
+        onboardingSeen: state.onboardingSeen,
+        unlockedBadges: state.unlockedBadges,
       });
     },
 
@@ -1035,11 +1085,161 @@ export const useStudioStore = create<StudioState>((set, get) => {
         uiLang: state.uiLang,
         soundEnabled: next,
         renderMode: state.renderMode,
+        onboardingSeen: state.onboardingSeen,
+        unlockedBadges: state.unlockedBadges,
       });
     },
 
     setActivePanel: (panel) => {
       set({ activePanel: panel });
+    },
+
+    startPlaytest: () => {
+      const state = get();
+      const session = createPlaytestSession(state.activeProject);
+      playCozySfx(session.status === 'invalid' ? 'error' : 'pop', state.soundEnabled);
+      set({
+        playtest: session,
+        activePanel: null,
+        connectingFrom: null,
+        cameraFocusRequest: session.currentNodeId
+          ? {
+              nodeId: session.currentNodeId,
+              nonce: (state.cameraFocusRequest?.nonce ?? 0) + 1,
+            }
+          : state.cameraFocusRequest,
+      });
+    },
+
+    dispatchPlaytest: (action) => {
+      const state = get();
+      if (!state.playtest) return;
+      const next = stepPlaytest(state.activeProject, state.playtest, action);
+      let unlockedBadges = state.unlockedBadges;
+      let recentBadgeToast = state.recentBadgeToast;
+
+      if (next.status === 'completed' && state.playtest.status !== 'completed') {
+        playCozySfx('success', state.soundEnabled);
+        const earned = evaluateNewBadges(unlockedBadges, {
+          event: 'playtest_completed',
+          project: state.activeProject,
+          uiLang: state.uiLang,
+          isValid: state.validation.valid,
+        });
+        if (earned.length > 0) {
+          unlockedBadges = [...unlockedBadges, ...earned];
+          recentBadgeToast = earned[earned.length - 1] ?? null;
+          void savePreferences({
+            activeProjectId: state.activeProject.id,
+            uiLang: state.uiLang,
+            soundEnabled: state.soundEnabled,
+            renderMode: state.renderMode,
+            onboardingSeen: state.onboardingSeen,
+            unlockedBadges,
+          });
+        }
+      } else {
+        playCozySfx('pop', state.soundEnabled);
+      }
+
+      set({
+        playtest: next,
+        unlockedBadges,
+        recentBadgeToast,
+        cameraFocusRequest: next.currentNodeId
+          ? {
+              nodeId: next.currentNodeId,
+              nonce: (state.cameraFocusRequest?.nonce ?? 0) + 1,
+            }
+          : state.cameraFocusRequest,
+      });
+    },
+
+    stopPlaytest: () => {
+      set({ playtest: null });
+    },
+
+    startGenerateFlow: () => {
+      const state = get();
+      set({ activePanel: null, connectingFrom: null });
+      if (prefersReducedMotion()) {
+        get().finishGenerateFlow();
+        return;
+      }
+      playCozySfx('pop', state.soundEnabled);
+      set({ isForging: true });
+      setTimeout(() => {
+        if (get().isForging) {
+          get().finishGenerateFlow();
+        }
+      }, 1150);
+    },
+
+    finishGenerateFlow: () => {
+      const state = get();
+      const earned = evaluateNewBadges(state.unlockedBadges, {
+        event: 'generate',
+        project: state.activeProject,
+        uiLang: state.uiLang,
+        isValid: state.validation.valid,
+      });
+      const unlockedBadges =
+        earned.length > 0 ? [...state.unlockedBadges, ...earned] : state.unlockedBadges;
+      const recentBadgeToast = earned.length > 0 ? (earned[0] ?? null) : state.recentBadgeToast;
+      if (earned.length > 0) {
+        void savePreferences({
+          activeProjectId: state.activeProject.id,
+          uiLang: state.uiLang,
+          soundEnabled: state.soundEnabled,
+          renderMode: state.renderMode,
+          onboardingSeen: state.onboardingSeen,
+          unlockedBadges,
+        });
+      }
+      playCozySfx('success', state.soundEnabled);
+      set({
+        isForging: false,
+        handoffOpen: true,
+        unlockedBadges,
+        recentBadgeToast,
+      });
+    },
+
+    closeHandoff: () => {
+      set({ handoffOpen: false });
+    },
+
+    setTemplateGalleryOpen: (open) => {
+      set({ templateGalleryOpen: open });
+    },
+
+    setBadgesOpen: (open) => {
+      set({ badgesOpen: open });
+    },
+
+    setOnboardingOpen: (open) => {
+      set({ onboardingOpen: open });
+    },
+
+    markOnboardingSeen: () => {
+      const state = get();
+      set({ onboardingOpen: false, onboardingSeen: true });
+      void savePreferences({
+        activeProjectId: state.activeProject.id,
+        uiLang: state.uiLang,
+        soundEnabled: state.soundEnabled,
+        renderMode: state.renderMode,
+        onboardingSeen: true,
+        unlockedBadges: state.unlockedBadges,
+      });
+    },
+
+    dismissBadgeToast: () => {
+      set({ recentBadgeToast: null });
+    },
+
+    setMobileViewMode: (mode) => {
+      set({ mobileViewMode: mode });
     },
   };
 });
