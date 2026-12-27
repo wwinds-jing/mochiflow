@@ -119,4 +119,49 @@ describe('useStudioStore', () => {
     useStudioStore.getState().deleteConditionBranch('cond-type', addedBranchId);
     expect(useStudioStore.getState().validation.valid).toBe(true);
   });
+
+  it('runs playtest to completion, unlocks badges on generate, and marks onboarding seen', () => {
+    useStudioStore.setState({
+      unlockedBadges: [],
+      recentBadgeToast: null,
+      onboardingSeen: false,
+      onboardingOpen: true,
+    });
+    useStudioStore.getState().loadTemplate('social-content-studio', 'en');
+    useStudioStore.getState().setUiLang('vi');
+
+    useStudioStore.getState().startPlaytest();
+    expect(useStudioStore.getState().playtest?.status).toBe('ready');
+
+    let guard = 0;
+    while (
+      useStudioStore.getState().playtest &&
+      useStudioStore.getState().playtest?.status !== 'completed' &&
+      guard < 25
+    ) {
+      guard++;
+      const status = useStudioStore.getState().playtest?.status;
+      if (status === 'waiting_loop_decision') {
+        useStudioStore.getState().dispatchPlaytest({ type: 'LOOP_BREAK' });
+      } else {
+        useStudioStore.getState().dispatchPlaytest({ type: 'NEXT' });
+      }
+    }
+
+    expect(useStudioStore.getState().playtest?.status).toBe('completed');
+    expect(useStudioStore.getState().unlockedBadges).toContain('playtest_explorer');
+
+    useStudioStore.getState().finishGenerateFlow();
+    expect(useStudioStore.getState().handoffOpen).toBe(true);
+    expect(useStudioStore.getState().unlockedBadges).toContain('first_scroll');
+    expect(useStudioStore.getState().unlockedBadges).toContain('loop_tamer');
+    expect(useStudioStore.getState().unlockedBadges).toContain('polyglot_crafter');
+
+    useStudioStore.getState().closeHandoff();
+    expect(useStudioStore.getState().handoffOpen).toBe(false);
+
+    useStudioStore.getState().markOnboardingSeen();
+    expect(useStudioStore.getState().onboardingSeen).toBe(true);
+    expect(useStudioStore.getState().onboardingOpen).toBe(false);
+  });
 });

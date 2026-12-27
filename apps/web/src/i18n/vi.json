@@ -186,5 +186,163 @@
     "download": "Tải file .md",
     "statsSteps": "{steps} bước · {subSteps} bước lặp · {conditions} rẽ nhánh · {loops} vòng lặp",
     "validationWarn": "Sơ đồ đang còn {count} lỗi — vẫn xem trước được bản nháp nhưng nên sửa trước khi dùng với AI."
+  },
+  "playtest": {
+    "playtestBtn": "Chạy thử",
+    "playtestTitle": "Chơi thử cùng bé Mochi",
+    "nextStep": "Bước tiếp theo",
+    "chooseBranch": "Chọn nhánh để chạy thử:",
+    "loopContinue": "Lặp thêm 1 vòng",
+    "loopBreak": "Thoát vòng lặp",
+    "replay": "Chạy lại",
+    "exitPlaytest": "Thoát",
+    "checkpointPause": "Điểm dừng duyệt",
+    "iterationLabel": "Vòng lặp {current}/{max}",
+    "completedBanner": "Hoàn thành! Sơ đồ chạy mượt từ đầu tới cuối.",
+    "invalidPlaytest": "Sơ đồ còn lỗi — hãy sửa trước khi cho bé Mochi chạy thử nhé.",
+    "historyToggle": "Nhật ký chạy ({count})",
+    "mood": {
+      "happy": "Vui vẻ",
+      "thinking": "Đang xử lý",
+      "question": "Chờ bạn chọn",
+      "warning": "Cần kiểm tra",
+      "celebrate": "Ăn mừng!"
+    }
+  },
+  "handoff": {
+    "generateBtn": "Xuất .md",
+    "forgingTitle": "Bé Mochi đang cuộn bí kíp .md cho bạn...",
+    "skipAnimation": "Bỏ qua",
+    "tabRendered": "Xem đẹp",
+    "tabRaw": "Raw .md",
+    "tabSelfPolish": "Tự tối ưu (0đ)",
+    "downloadMd": "Tải file .md",
+    "copyOneTap": "Copy 1 chạm",
+    "copied": "Đã chép!",
+    "includeStarterPrompt": "Đính kèm câu mồi mở đầu",
+    "starterPromptText": "Hãy đọc kỹ file Playbook đính kèm này. Nhập vai, chào mình, tóm tắt ngắn các bước rồi mới hỏi thông tin đầu vào nhé!",
+    "shareBtn": "Chia sẻ nhanh",
+    "sharedSuccess": "Đã mở chia sẻ!",
+    "guideTitle": "Hướng dẫn 3 bước đưa vào Web AI",
+    "copyActivation": "Chép câu kích hoạt",
+    "activationSentence": "Bắt đầu theo hướng dẫn trong file này.",
+    "guideTabs": {
+      "gemini": {
+        "name": "Gemini",
+        "modelTip": "Chọn model Pro / Thinking mạnh nhất bạn có.",
+        "steps": [
+          "Mở cuộc trò chuyện mới trên Gemini Web hoặc App.",
+          "Bấm nút + để tải file .md lên (hoặc dán nội dung nếu không đính kèm).",
+          "Gửi câu kích hoạt để AI chào, tóm tắt và xin input từng bước."
+        ]
+      },
+      "claude": {
+        "name": "Claude",
+        "modelTip": "Chọn Claude Opus / Sonnet — bám thẻ <step>, <loop> cực chuẩn.",
+        "steps": [
+          "Tạo đoạn chat mới (hoặc thêm vào Project Knowledge để dùng lại).",
+          "Đính kèm file .md vừa tải từ MochiFlow.",
+          "Nhắn câu kích hoạt và trả lời từng bước theo chỉ dẫn của AI."
+        ]
+      },
+      "chatgpt": {
+        "name": "ChatGPT",
+        "modelTip": "Chọn model suy luận mới nhất / Plus cho quy trình nhiều bước.",
+        "steps": [
+          "Mở chat mới trên ChatGPT Web/App.",
+          "Tải file .md vào ô đính kèm hoặc dán trực tiếp.",
+          "Gửi câu kích hoạt để ChatGPT nhập vai và chạy đúng checkpoint."
+        ]
+      }
+    }
+  },
+  "onboarding": {
+    "welcomeTitle": "Chào mừng đến với MochiFlow!",
+    "welcomeSubtitle": "Biến công việc lặp lại thành 1 file skill .md dễ thương để Web AI làm đúng từng bước cùng bạn.",
+    "startTour": "Đi tour 30s cùng Mochi",
+    "pickTemplate": "Chọn mẫu dùng ngay",
+    "skip": "Bỏ qua",
+    "next": "Tiếp theo",
+    "back": "Quay lại",
+    "done": "Bắt đầu sáng tạo!",
+    "tourBtn": "Hướng dẫn",
+    "steps": [
+      {
+        "title": "1. Chọn hoặc xếp các đảo bước",
+        "desc": "Trên máy tính kéo thả đảo 3D trên mặt lưới phẳng; trên điện thoại dùng thẻ xếp dọc dễ chạm — chung một dữ liệu!"
+      },
+      {
+        "title": "2. Điền ý & bấm Smart Chips",
+        "desc": "Chọn từng bước để gõ tiếng Việt mượt mà. Bấm chip gợi ý để nối dữ liệu từ bước trước không sợ gõ sai tên."
+      },
+      {
+        "title": "3. Chạy thử Playtest cùng Mochi",
+        "desc": "Xem bé Mochi nhảy từng đảo, bấm thử rẽ nhánh và đếm vòng lặp tối đa trước khi xuất file."
+      },
+      {
+        "title": "4. Xuất file .md thả vào Web AI",
+        "desc": "Bấm Xuất .md để tải/copy/chia sẻ kèm hướng dẫn 3 bước cho Gemini, Claude và ChatGPT."
+      }
+    ]
+  },
+  "gallery": {
+    "title": "Thư viện mẫu khởi đầu",
+    "subtitle": "Chọn 1 quy trình thực tế có sẵn (VI & EN) rồi sửa nhẹ theo ý bạn.",
+    "allCategories": "Tất cả",
+    "useTemplate": "Dùng mẫu này",
+    "difficulty": {
+      "beginner": "Dễ",
+      "intermediate": "Vừa"
+    },
+    "categories": {
+      "content": "Nội dung",
+      "productivity": "Năng suất",
+      "career": "Sự nghiệp",
+      "support": "CSKH",
+      "lifestyle": "Đời sống",
+      "learning": "Học tập"
+    }
+  },
+  "badges": {
+    "title": "Bộ sưu tập Huy hiệu Cozy",
+    "unlockedToast": "Mở khóa huy hiệu mới!",
+    "progressLabel": "Đã mở khóa {done}/{total}",
+    "lockedHint": "Chưa mở khóa",
+    "items": {
+      "first_scroll": {
+        "name": "Bí kíp đầu tay",
+        "desc": "Xuất file skill .md đầu tiên của bạn."
+      },
+      "branch_master": {
+        "name": "Bậc thầy rẽ nhánh",
+        "desc": "Xuất thành công 1 quy trình hợp lệ có Điều kiện rẽ nhánh."
+      },
+      "loop_tamer": {
+        "name": "Kiểm soát vòng lặp",
+        "desc": "Xuất thành công 1 quy trình hợp lệ có Khung vòng lặp an toàn."
+      },
+      "playtest_explorer": {
+        "name": "Nhà thử nghiệm Playtest",
+        "desc": "Đưa bé Mochi chạy Playtest hoàn thành tới đảo Kết thúc."
+      },
+      "polyglot_crafter": {
+        "name": "Đa ngôn ngữ",
+        "desc": "Xuất file .md bằng ngôn ngữ khác với ngôn ngữ giao diện đang dùng."
+      }
+    }
+  },
+  "mobile": {
+    "cardsTab": "Thẻ bước",
+    "map3dTab": "Bản đồ 3D",
+    "backToCards": "← Danh sách thẻ",
+    "addStepBelow": "Thêm bước tại đây",
+    "tapToEdit": "Chạm để chỉnh sửa",
+    "branchesCount": "{count} nhánh",
+    "loopSubStepsCount": "{count} bước con",
+    "installPwa": "Cài App",
+    "offlineBadge": "Đang offline — dữ liệu lưu an toàn trên máy",
+    "mochiReady": "Sơ đồ ổn rồi! Chạy thử hoặc xuất .md nhé.",
+    "mochiNeedsFix": "Còn {count} lỗi nhỏ cần chỉnh nè!",
+    "mochiPlaytesting": "Đang chạy thử cùng bạn..."
   }
 }

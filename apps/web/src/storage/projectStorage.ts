@@ -1,12 +1,15 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import { SkillProjectSchema, type SkillProject } from '@mochiflow/skill-engine';
 import type { UiLanguage } from '../i18n/index.js';
+import type { BadgeCode } from '../badges/badges.js';
 
 export interface StudioPreferences {
   activeProjectId?: string;
   uiLang: UiLanguage;
   soundEnabled: boolean;
   renderMode?: '3d' | '2d';
+  onboardingSeen?: boolean;
+  unlockedBadges?: BadgeCode[];
 }
 
 interface MochiFlowDB extends DBSchema {

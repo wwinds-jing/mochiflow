@@ -6,9 +6,12 @@ import { compileSkill } from '@mochiflow/skill-engine';
 import { brandConfig } from '../config/brand.config.js';
 import { getDictionary } from '../i18n/index.js';
 import { useStudioStore } from '../store/useStudioStore.js';
+import { prefersReducedMotion } from '../utils/sfx.js';
 import { ChibiNodeMesh } from './ChibiNodeMesh.js';
 import { FlowConnector3D } from './FlowConnector3D.js';
-import { computeGraphBounds } from './sceneUtils.js';
+import { ForgeEffect3D } from './ForgeEffect3D.js';
+import { MochiMascot3D } from './MochiMascot3D.js';
+import { computeGraphBounds, getNodeDimensions } from './sceneUtils.js';
 
 function PastelDotGrid() {
   const meshRef = useRef<THREE.InstancedMesh>(null);
@@ -52,6 +55,8 @@ function SceneContent({ onDraggingChange, isDragging }: SceneContentProps) {
   const validation = useStudioStore((s) => s.validation);
   const uiLang = useStudioStore((s) => s.uiLang);
   const cameraFocusRequest = useStudioStore((s) => s.cameraFocusRequest);
+  const playtest = useStudioStore((s) => s.playtest);
+  const isForging = useStudioStore((s) => s.isForging);
   const selectNode = useStudioStore((s) => s.selectNode);
   const moveNode = useStudioStore((s) => s.moveNode);
   const addNode = useStudioStore((s) => s.addNode);
@@ -119,6 +124,43 @@ function SceneContent({ onDraggingChange, isDragging }: SceneContentProps) {
     [activeProject.graph.nodes],
   );
 
+  // Compute Bé Mochi position and mood
+  const mochiPosition = useMemo<[number, number, number]>(() => {
+    if (playtest?.currentNodeId) {
+      const targetNode = nodeMap.get(playtest.currentNodeId);
+      if (targetNode) {
+        const dim = getNodeDimensions(targetNode);
+        if (targetNode.type === 'loop' && playtest.currentSubStepId) {
+          const idx = targetNode.data.steps.findIndex((s) => s.id === playtest.currentSubStepId);
+          const count = targetNode.data.steps.length;
+          if (idx >= 0 && count > 0) {
+            const spacing = 1.05;
+            const startX = -((count - 1) * spacing) / 2;
+            return [
+              targetNode.position.x + startX + idx * spacing,
+              dim.height + 0.25,
+              targetNode.position.z + 0.1,
+            ];
+          }
+        }
+        return [targetNode.position.x, dim.height + 0.06, targetNode.position.z];
+      }
+    }
+    const startNode = activeProject.graph.nodes.find((n) => n.type === 'start');
+    if (startNode) {
+      return [startNode.position.x - 1.35, 0.02, startNode.position.z + 1.35];
+    }
+    return [-4, 0.02, 1.5];
+  }, [playtest, nodeMap, activeProject.graph.nodes]);
+
+  const mochiMood = playtest
+    ? playtest.mascotMood
+    : isForging
+      ? 'celebrate'
+      : validation.valid
+        ? 'happy'
+        : 'warning';
+
   return (
     <>
       <color attach="background" args={[brandConfig.palette.light.bgCanvas]} />
@@ -170,7 +212,7 @@ function SceneContent({ onDraggingChange, isDragging }: SceneContentProps) {
             sourceNode={source}
             targetNode={target}
             branchLabel={branchLabel}
-            animateBead={isDragging || selectedNodeId !== null}
+            animateBead={isDragging || selectedNodeId !== null || playtest !== null}
             deleteTitle={dict.canvas.deleteWire}
             onDeleteEdge={deleteEdge}
           />
@@ -187,13 +229,14 @@ function SceneContent({ onDraggingChange, isDragging }: SceneContentProps) {
             (activeProject.settings.approvalMode === 'marked_only' && node.data.requireApproval));
         const isConnectCandidate =
           connectingFrom !== null && connectingFrom.nodeId !== node.id && node.type !== 'start';
+        const isPlaytestActive = playtest?.currentNodeId === node.id;
 
         return (
           <ChibiNodeMesh
             key={node.id}
             node={node}
             stepCode={stepCode}
-            isSelected={selectedNodeId === node.id}
+            isSelected={selectedNodeId === node.id || isPlaytestActive}
             isConnectSource={connectingFrom?.nodeId === node.id}
             isConnectCandidate={isConnectCandidate}
             hasError={errorNodeIds.has(node.id)}
@@ -213,6 +256,17 @@ function SceneContent({ onDraggingChange, isDragging }: SceneContentProps) {
           />
         );
       })}
+
+      {/* Procedural Chibi Bé Mochi Mascot */}
+      <MochiMascot3D
+        mood={mochiMood}
+        targetPosition={mochiPosition}
+        scale={playtest ? 0.92 : 0.85}
+        animate={playtest !== null || isForging}
+      />
+
+      {/* Forge Scroll Effect during Generate .md */}
+      {isForging && <ForgeEffect3D position={mochiPosition} />}
 
       <OrbitControls
         ref={controlsRef}
@@ -234,14 +288,18 @@ export function IsometricStage() {
   const [isDragging, setIsDragging] = useState(false);
   const setRenderMode = useStudioStore((s) => s.setRenderMode);
   const activeProject = useStudioStore((s) => s.activeProject);
+  const isPlaytesting = useStudioStore((s) => s.playtest !== null);
+  const isForging = useStudioStore((s) => s.isForging);
   const [initialBounds] = useState(() => computeGraphBounds(activeProject.graph.nodes));
+
+  const needsContinuousLoop = (isDragging || isPlaytesting || isForging) && !prefersReducedMotion();
 
   return (
     <div className="relative h-full w-full">
       <Canvas
         shadows
         dpr={[1, 1.5]}
-        frameloop={isDragging ? 'always' : 'demand'}
+        frameloop={needsContinuousLoop ? 'always' : 'demand'}
         camera={{
           position: [initialBounds.centerX, 14, initialBounds.centerZ + 17],
           fov: 32,

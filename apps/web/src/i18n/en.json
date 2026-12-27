@@ -186,5 +186,163 @@
     "download": "Download .md",
     "statsSteps": "{steps} steps · {subSteps} loop sub-steps · {conditions} branches · {loops} loops",
     "validationWarn": "Draft has {count} error(s) — you can still inspect it, but fix issues before running in Web AI."
+  },
+  "playtest": {
+    "playtestBtn": "Playtest",
+    "playtestTitle": "Playtest with Mochi",
+    "nextStep": "Next step",
+    "chooseBranch": "Pick a branch to test:",
+    "loopContinue": "Run another loop",
+    "loopBreak": "Break out of loop",
+    "replay": "Replay",
+    "exitPlaytest": "Exit",
+    "checkpointPause": "Approval Gate",
+    "iterationLabel": "Iteration {current}/{max}",
+    "completedBanner": "All done! Your workflow ran cleanly from Start to End.",
+    "invalidPlaytest": "Flow has issues — fix them before running Mochi's playtest.",
+    "historyToggle": "Run log ({count})",
+    "mood": {
+      "happy": "Happy",
+      "thinking": "Thinking",
+      "question": "Waiting",
+      "warning": "Check me",
+      "celebrate": "Yay!"
+    }
+  },
+  "handoff": {
+    "generateBtn": "Generate .md",
+    "forgingTitle": "Mochi is forging your .md playbook...",
+    "skipAnimation": "Skip",
+    "tabRendered": "Pretty view",
+    "tabRaw": "Raw .md",
+    "tabSelfPolish": "Self-Polish (Free)",
+    "downloadMd": "Download .md",
+    "copyOneTap": "1-Tap Copy",
+    "copied": "Copied!",
+    "includeStarterPrompt": "Attach starter message",
+    "starterPromptText": "Please read the attached Playbook carefully. Stay in persona, greet me, briefly summarize the steps, and only then ask for the first input!",
+    "shareBtn": "Quick Share",
+    "sharedSuccess": "Share sheet opened!",
+    "guideTitle": "3-step guide for Web AI",
+    "copyActivation": "Copy activation prompt",
+    "activationSentence": "Start following the instructions in this file.",
+    "guideTabs": {
+      "gemini": {
+        "name": "Gemini",
+        "modelTip": "Pick the strongest Pro / Thinking model you have.",
+        "steps": [
+          "Open a fresh Gemini chat on web or mobile.",
+          "Tap + to upload the .md file (or paste its contents).",
+          "Send the activation prompt so Gemini greets, summarizes, and asks step by step."
+        ]
+      },
+      "claude": {
+        "name": "Claude",
+        "modelTip": "Use Claude Opus / Sonnet — shines with <step> and <loop> tags.",
+        "steps": [
+          "Start a new chat (or add the file to Project Knowledge to reuse).",
+          "Attach the .md playbook exported from MochiFlow.",
+          "Send the activation prompt and reply at each checkpoint."
+        ]
+      },
+      "chatgpt": {
+        "name": "ChatGPT",
+        "modelTip": "Choose the latest reasoning model / Plus for multi-step fidelity.",
+        "steps": [
+          "Open a new ChatGPT chat on web or app.",
+          "Attach the .md file or paste it directly.",
+          "Send the activation prompt so ChatGPT adopts the role and pauses properly."
+        ]
+      }
+    }
+  },
+  "onboarding": {
+    "welcomeTitle": "Welcome to MochiFlow!",
+    "welcomeSubtitle": "Turn repetitive tasks into one cozy .md skill playbook that Web AI follows step by step.",
+    "startTour": "Take 30s tour with Mochi",
+    "pickTemplate": "Start with a template",
+    "skip": "Skip",
+    "next": "Next",
+    "back": "Back",
+    "done": "Start creating!",
+    "tourBtn": "Tour",
+    "steps": [
+      {
+        "title": "1. Arrange your step islands",
+        "desc": "Drag 3D islands on desktop or tap cozy vertical cards on mobile — both share the exact same graph!"
+      },
+      {
+        "title": "2. Edit text & tap Smart Chips",
+        "desc": "Click any step to write clear prompts. Tap Smart Chips to reference earlier inputs without typos."
+      },
+      {
+        "title": "3. Playtest with Mochi",
+        "desc": "Watch Mochi hop through steps, test branches, and verify loop caps before exporting."
+      },
+      {
+        "title": "4. Export .md into Web AI",
+        "desc": "Download, copy, or share your playbook with 3-step instructions for Gemini, Claude, and ChatGPT."
+      }
+    ]
+  },
+  "gallery": {
+    "title": "Starter Template Gallery",
+    "subtitle": "Pick a real-world bilingual playbook and customize it in seconds.",
+    "allCategories": "All",
+    "useTemplate": "Use template",
+    "difficulty": {
+      "beginner": "Easy",
+      "intermediate": "Medium"
+    },
+    "categories": {
+      "content": "Content",
+      "productivity": "Productivity",
+      "career": "Career",
+      "support": "Support",
+      "lifestyle": "Lifestyle",
+      "learning": "Learning"
+    }
+  },
+  "badges": {
+    "title": "Cozy Badge Shelf",
+    "unlockedToast": "New badge unlocked!",
+    "progressLabel": "Unlocked {done}/{total}",
+    "lockedHint": "Locked",
+    "items": {
+      "first_scroll": {
+        "name": "First Scroll",
+        "desc": "Generate your very first .md skill playbook."
+      },
+      "branch_master": {
+        "name": "Branch Master",
+        "desc": "Generate a valid playbook containing a Condition node."
+      },
+      "loop_tamer": {
+        "name": "Loop Tamer",
+        "desc": "Generate a valid playbook containing a bounded Loop Container."
+      },
+      "playtest_explorer": {
+        "name": "Playtest Explorer",
+        "desc": "Walk Mochi all the way to the End island in Playtest mode."
+      },
+      "polyglot_crafter": {
+        "name": "Polyglot Crafter",
+        "desc": "Export a .md playbook in a different language than the UI."
+      }
+    }
+  },
+  "mobile": {
+    "cardsTab": "Step cards",
+    "map3dTab": "3D Map",
+    "backToCards": "← Step cards",
+    "addStepBelow": "Add step here",
+    "tapToEdit": "Tap to edit",
+    "branchesCount": "{count} branches",
+    "loopSubStepsCount": "{count} sub-steps",
+    "installPwa": "Install App",
+    "offlineBadge": "Offline — your work stays safely on this device",
+    "mochiReady": "Flow looks great! Playtest or generate .md.",
+    "mochiNeedsFix": "{count} tiny issue(s) to fix!",
+    "mochiPlaytesting": "Playtesting with you..."
   }
 }

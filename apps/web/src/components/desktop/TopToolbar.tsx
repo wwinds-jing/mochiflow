@@ -5,18 +5,23 @@ import {
   FileCode2,
   FilePlus2,
   FolderOpen,
+  HelpCircle,
   LayoutGrid,
   LocateFixed,
+  Play,
   Redo2,
   Settings,
   Sparkles,
+  Trophy,
   Undo2,
   Upload,
   Volume2,
   VolumeX,
+  WifiOff,
 } from 'lucide-react';
 import { STARTER_TEMPLATES_META } from '@mochiflow/skill-engine';
 import { brandConfig } from '../../config/brand.config.js';
+import { usePwaStatus } from '../../hooks/usePwaStatus.js';
 import { getDictionary } from '../../i18n/index.js';
 import { serializeProjectToJson } from '../../storage/projectStorage.js';
 import { useStudioStore } from '../../store/useStudioStore.js';
@@ -30,6 +35,7 @@ export function TopToolbar() {
   const renderMode = useStudioStore((s) => s.renderMode);
   const soundEnabled = useStudioStore((s) => s.soundEnabled);
   const activePanel = useStudioStore((s) => s.activePanel);
+  const unlockedBadgesCount = useStudioStore((s) => s.unlockedBadges.length);
 
   const updateProjectMeta = useStudioStore((s) => s.updateProjectMeta);
   const createBlankProject = useStudioStore((s) => s.createBlankProject);
@@ -44,7 +50,13 @@ export function TopToolbar() {
   const setUiLang = useStudioStore((s) => s.setUiLang);
   const toggleSound = useStudioStore((s) => s.toggleSound);
   const setActivePanel = useStudioStore((s) => s.setActivePanel);
+  const startPlaytest = useStudioStore((s) => s.startPlaytest);
+  const startGenerateFlow = useStudioStore((s) => s.startGenerateFlow);
+  const setBadgesOpen = useStudioStore((s) => s.setBadgesOpen);
+  const setOnboardingOpen = useStudioStore((s) => s.setOnboardingOpen);
+  const setTemplateGalleryOpen = useStudioStore((s) => s.setTemplateGalleryOpen);
 
+  const { isOnline, canInstall, promptInstall } = usePwaStatus();
   const dict = getDictionary(uiLang);
   const [menuOpen, setMenuOpen] = useState<'templates' | 'projects' | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
@@ -377,6 +389,60 @@ export function TopToolbar() {
 
         <button
           type="button"
+          onClick={() => setTemplateGalleryOpen(true)}
+          title={dict.gallery.title}
+          className="hidden rounded-xl p-1.5 transition hover:bg-[#FFF4E6] xl:inline-flex"
+        >
+          <LayoutGrid className="h-4 w-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setBadgesOpen(true)}
+          title={dict.badges.title}
+          className="relative rounded-xl p-1.5 transition hover:bg-[#FFF4E6]"
+        >
+          <Trophy className="h-4 w-4 text-amber-600" />
+          {unlockedBadgesCount > 0 && (
+            <span className="absolute -top-0.5 -right-0.5 rounded-full bg-amber-300 px-1 text-[9px] font-extrabold text-amber-950">
+              {unlockedBadgesCount}
+            </span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setOnboardingOpen(true)}
+          title={dict.onboarding.tourBtn}
+          className="rounded-xl p-1.5 transition hover:bg-[#FFF4E6]"
+        >
+          <HelpCircle className="h-4 w-4" />
+        </button>
+
+        {!isOnline && (
+          <span
+            title={dict.mobile.offlineBadge}
+            className="flex items-center gap-1 rounded-xl border border-amber-200 bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-900"
+          >
+            <WifiOff className="h-3 w-3" />
+          </span>
+        )}
+
+        {canInstall && (
+          <button
+            type="button"
+            onClick={() => void promptInstall()}
+            className="hidden items-center gap-1 rounded-xl border border-violet-200 bg-violet-50 px-2 py-1 text-[11px] font-bold text-violet-950 sm:inline-flex"
+          >
+            <Download className="h-3 w-3" />
+            {dict.mobile.installPwa}
+          </button>
+        )}
+
+        <div className="mx-0.5 h-5 w-px bg-[#EFE6DA]" />
+
+        <button
+          type="button"
           onClick={() => setActivePanel(activePanel === 'settings' ? null : 'settings')}
           className="flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition hover:bg-[#FFF4E6]"
           style={{
@@ -390,12 +456,21 @@ export function TopToolbar() {
 
         <button
           type="button"
-          onClick={() => setActivePanel(activePanel === 'preview' ? null : 'preview')}
+          onClick={startPlaytest}
+          className="flex items-center gap-1 rounded-xl border border-emerald-300 bg-[#ECFDF5] px-2.5 py-1.5 text-xs font-extrabold text-emerald-900 transition hover:brightness-95"
+        >
+          <Play className="h-3.5 w-3.5" />
+          <span className="hidden md:inline">{dict.playtest.playtestBtn}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={startGenerateFlow}
           className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition hover:brightness-105"
           style={{ backgroundColor: brandConfig.palette.light.accentPrimary }}
         >
           <FileCode2 className="h-3.5 w-3.5" />
-          {dict.toolbar.previewMd}
+          {dict.handoff.generateBtn}
         </button>
       </div>
 

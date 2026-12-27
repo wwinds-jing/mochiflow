@@ -64,12 +64,17 @@ function SmartChipsBar({
   );
 }
 
-export function InspectorDrawer() {
+export function InspectorDrawer({
+  variant = 'drawer',
+}: {
+  variant?: 'drawer' | 'sheet';
+} = {}) {
   const activeProject = useStudioStore((s) => s.activeProject);
   const selectedNodeId = useStudioStore((s) => s.selectedNodeId);
   const uiLang = useStudioStore((s) => s.uiLang);
 
   const setActivePanel = useStudioStore((s) => s.setActivePanel);
+  const selectNode = useStudioStore((s) => s.selectNode);
   const updateNode = useStudioStore((s) => s.updateNode);
   const deleteNode = useStudioStore((s) => s.deleteNode);
   const connectNodes = useStudioStore((s) => s.connectNodes);
@@ -124,15 +129,32 @@ export function InspectorDrawer() {
   const outgoingEdges = graph.edges.filter((e) => e.source === node.id);
   const connectableTargets = graph.nodes.filter((n) => n.id !== node.id && n.type !== 'start');
 
+  const closeInspector = () => {
+    if (variant === 'sheet') {
+      selectNode(null);
+    } else {
+      setActivePanel(null);
+    }
+  };
+
   return (
     <aside
-      className="fixed top-20 right-3 bottom-3 z-30 flex w-[368px] max-w-[94vw] flex-col rounded-3xl border shadow-lg"
+      className={
+        variant === 'sheet'
+          ? 'fixed inset-x-0 bottom-0 z-40 flex max-h-[85vh] flex-col rounded-t-3xl border-t shadow-2xl'
+          : 'fixed top-20 right-3 bottom-3 z-30 flex w-[368px] max-w-[94vw] flex-col rounded-3xl border shadow-lg'
+      }
       style={{
         backgroundColor: brandConfig.palette.light.surface,
         borderColor: brandConfig.palette.light.borderSubtle,
         color: brandConfig.palette.light.inkPrimary,
       }}
     >
+      {variant === 'sheet' && (
+        <div className="flex justify-center pt-2">
+          <div className="h-1.5 w-10 rounded-full bg-[#EFE6DA]" />
+        </div>
+      )}
       {/* Header */}
       <div className="flex items-center justify-between border-b px-4 py-3" style={borderStyle}>
         <div className="flex items-center gap-2">
@@ -146,7 +168,7 @@ export function InspectorDrawer() {
         </div>
         <button
           type="button"
-          onClick={() => setActivePanel(null)}
+          onClick={closeInspector}
           aria-label={dict.inspector.close}
           className="rounded-xl p-1.5 transition hover:bg-[#FFF4E6]"
         >
