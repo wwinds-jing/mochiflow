@@ -3,7 +3,7 @@ import { compileSkill, type SkillNode } from '@mochiflow/skill-engine';
 import { brandConfig } from '../config/brand.config.js';
 import { getDictionary } from '../i18n/index.js';
 import { useStudioStore } from '../store/useStudioStore.js';
-import { snapToGrid } from './sceneUtils.js';
+import { computeGraphBounds, snapToGrid } from './sceneUtils.js';
 
 const PX_PER_UNIT = 72;
 
@@ -15,6 +15,22 @@ function get2DCardSize(node: SkillNode): { w: number; h: number } {
     };
   }
   return { w: 176, h: 86 };
+}
+
+function computeInitial2DView(nodes: SkillNode[]): { pan: { x: number; y: number }; zoom: number } {
+  const bounds = computeGraphBounds(nodes);
+  const vw = typeof window !== 'undefined' ? window.innerWidth : 1440;
+  const dockOffset = vw >= 640 ? 104 : 0;
+  const usableWidth = Math.max(360, vw - (vw >= 640 ? 280 : 48));
+  const contentWidth = bounds.spanX * PX_PER_UNIT + 220;
+  const zoom = Math.min(1, Math.max(0.62, usableWidth / contentWidth));
+  return {
+    zoom,
+    pan: {
+      x: dockOffset - bounds.centerX * PX_PER_UNIT * zoom,
+      y: -bounds.centerZ * PX_PER_UNIT * zoom,
+    },
+  };
 }
 
 export function WebGLFallback2D() {
@@ -33,8 +49,9 @@ export function WebGLFallback2D() {
 
   const dict = getDictionary(uiLang);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [zoom, setZoom] = useState(1);
+  const [initialView] = useState(() => computeInitial2DView(activeProject.graph.nodes));
+  const [pan, setPan] = useState(initialView.pan);
+  const [zoom, setZoom] = useState(initialView.zoom);
   const dragStateRef = useRef<{
     kind: 'node' | 'pan';
     nodeId?: string;

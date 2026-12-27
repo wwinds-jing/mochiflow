@@ -1,3 +1,4 @@
+import type { RefObject } from 'react';
 import { useMemo, useRef, useState } from 'react';
 import { Html } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
@@ -15,6 +16,7 @@ export interface FlowConnector3DProps {
   animateBead: boolean;
   deleteTitle: string;
   onDeleteEdge: (edgeId: string) => void;
+  htmlPortalRef?: RefObject<HTMLDivElement | null>;
 }
 
 export function FlowConnector3D({
@@ -25,6 +27,7 @@ export function FlowConnector3D({
   animateBead,
   deleteTitle,
   onDeleteEdge,
+  htmlPortalRef,
 }: FlowConnector3DProps) {
   const { invalidate } = useThree();
   const [hovered, setHovered] = useState(false);
@@ -91,6 +94,7 @@ export function FlowConnector3D({
           center
           distanceFactor={20}
           zIndexRange={[10, 0]}
+          portal={htmlPortalRef as RefObject<HTMLElement>}
         >
           <div
             className="pointer-events-auto flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold shadow-sm whitespace-nowrap"

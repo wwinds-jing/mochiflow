@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentRef, type RefObject } from 'react';
 import { OrbitControls } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -46,9 +46,10 @@ function PastelDotGrid() {
 interface SceneContentProps {
   onDraggingChange: (dragging: boolean) => void;
   isDragging: boolean;
+  htmlPortalRef: RefObject<HTMLDivElement | null>;
 }
 
-function SceneContent({ onDraggingChange, isDragging }: SceneContentProps) {
+function SceneContent({ onDraggingChange, isDragging, htmlPortalRef }: SceneContentProps) {
   const activeProject = useStudioStore((s) => s.activeProject);
   const selectedNodeId = useStudioStore((s) => s.selectedNodeId);
   const connectingFrom = useStudioStore((s) => s.connectingFrom);
@@ -215,6 +216,7 @@ function SceneContent({ onDraggingChange, isDragging }: SceneContentProps) {
             animateBead={isDragging || selectedNodeId !== null || playtest !== null}
             deleteTitle={dict.canvas.deleteWire}
             onDeleteEdge={deleteEdge}
+            htmlPortalRef={htmlPortalRef}
           />
         );
       })}
@@ -253,6 +255,7 @@ function SceneContent({ onDraggingChange, isDragging }: SceneContentProps) {
                 connectNodes(connectingFrom.nodeId, targetId, connectingFrom.sourceHandle);
               }
             }}
+            htmlPortalRef={htmlPortalRef}
           />
         );
       })}
@@ -286,6 +289,7 @@ function SceneContent({ onDraggingChange, isDragging }: SceneContentProps) {
 
 export function IsometricStage() {
   const [isDragging, setIsDragging] = useState(false);
+  const htmlPortalRef = useRef<HTMLDivElement | null>(null);
   const setRenderMode = useStudioStore((s) => s.setRenderMode);
   const activeProject = useStudioStore((s) => s.activeProject);
   const isPlaytesting = useStudioStore((s) => s.playtest !== null);
@@ -296,6 +300,10 @@ export function IsometricStage() {
 
   return (
     <div className="relative h-full w-full">
+      <div
+        ref={htmlPortalRef}
+        className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+      />
       <Canvas
         shadows
         dpr={[1, 1.5]}
@@ -314,7 +322,11 @@ export function IsometricStage() {
           gl.domElement.addEventListener('webglcontextlost', handleContextLost, false);
         }}
       >
-        <SceneContent isDragging={isDragging} onDraggingChange={setIsDragging} />
+        <SceneContent
+          isDragging={isDragging}
+          onDraggingChange={setIsDragging}
+          htmlPortalRef={htmlPortalRef}
+        />
       </Canvas>
     </div>
   );

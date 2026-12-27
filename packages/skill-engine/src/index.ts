@@ -101,3 +101,13 @@ export {
   getStarterTemplateById,
   type StarterTemplateMeta,
 } from './templates/index.js';
+
+export {
+  auditCompiledPlaybook,
+  runStaticABBenchmark,
+  type PlaybookAuditCriterion,
+  type PlaybookAuditReport,
+  type StructuralBoundaryMetrics,
+  type StyleAggregateSummary,
+  type ABComparisonReport,
+} from './eval/playbookAuditor.js';

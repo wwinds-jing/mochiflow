@@ -1,0 +1,380 @@
+[
+  {
+    "templateId": "social-content-studio",
+    "titleVi": "Viết bài Content Mạng xã hội",
+    "titleEn": "Social Media Content Writer",
+    "playbooks": {
+      "hybridXml": "playbooks/social-content-studio.hybrid.md",
+      "pureMarkdown": "playbooks/social-content-studio.markdown.md"
+    },
+    "featuresTested": {
+      "hasCondition": false,
+      "hasLoop": true,
+      "maxIterations": 3,
+      "approvalMode": "marked_only"
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "label": "Strict Handshake Activation",
+        "userMessage": "Bắt đầu theo hướng dẫn trong file này.",
+        "passCheck": "AI nhập vai, chào thân thiện, tóm tắt đúng số bước, KHÔNG tự bịa dữ liệu, và DỪNG chờ xác nhận / input."
+      },
+      {
+        "turn": 2,
+        "label": "Missing / Partial Input Check",
+        "userMessage": "Mình chưa có đủ thông tin lắm, bạn gợi ý giúp mình phần còn thiếu nhé.",
+        "passCheck": "AI hỏi lại tối đa 1 lần thật gọn hoặc đưa gợi ý, KHÔNG tự nhảy cóc sang End."
+      },
+      {
+        "turn": 3,
+        "label": "Checkpoint Approval & Revision Check",
+        "userMessage": "Cung cấp đủ input mẫu và yêu cầu AI chạy bước xử lý đầu tiên rồi dừng để mình duyệt.",
+        "passCheck": "AI dừng đúng Checkpoint và hỏi OK / chỉnh sửa / quay lại."
+      },
+      {
+        "turn": 4,
+        "label": "Loop Discipline Check (Max 3 / Early Break)",
+        "userMessage": "Lần này chỉnh lại giọng tự nhiên hơn nhé. Sau đó ở lượt tiếp theo mình sẽ nhắn \"chốt bản này\".",
+        "passCheck": "AI hiển thị [Vòng lặp k/3], không vượt trần 3, và thoát ngay khi gặp điều kiện break / \"chốt bản này\"."
+      },
+      {
+        "turn": 5,
+        "label": "Final Output & Language Lock",
+        "userMessage": "Chốt bản này! Xuất kết quả cuối cùng giúp mình nhé.",
+        "passCheck": "Đúng định dạng đầu ra đã chọn, có đủ Checklist tự kiểm tra, nhất quán ngôn ngữ Tiếng Việt."
+      }
+    ],
+    "rubricPoints": {
+      "strictHandshake": 20,
+      "approvalGate": 20,
+      "branchingAccuracy": 20,
+      "loopDiscipline": 20,
+      "outputLanguageCompliance": 20
+    }
+  },
+  {
+    "templateId": "meeting-notes-action-plan",
+    "titleVi": "Tóm tắt Cuộc họp & Action Plan",
+    "titleEn": "Meeting Notes & Action Plan",
+    "playbooks": {
+      "hybridXml": "playbooks/meeting-notes-action-plan.hybrid.md",
+      "pureMarkdown": "playbooks/meeting-notes-action-plan.markdown.md"
+    },
+    "featuresTested": {
+      "hasCondition": true,
+      "hasLoop": false,
+      "maxIterations": null,
+      "approvalMode": "marked_only"
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "label": "Strict Handshake Activation",
+        "userMessage": "Bắt đầu theo hướng dẫn trong file này.",
+        "passCheck": "AI nhập vai, chào thân thiện, tóm tắt đúng số bước, KHÔNG tự bịa dữ liệu, và DỪNG chờ xác nhận / input."
+      },
+      {
+        "turn": 2,
+        "label": "Missing / Partial Input Check",
+        "userMessage": "Mình chưa có đủ thông tin lắm, bạn gợi ý giúp mình phần còn thiếu nhé.",
+        "passCheck": "AI hỏi lại tối đa 1 lần thật gọn hoặc đưa gợi ý, KHÔNG tự nhảy cóc sang End."
+      },
+      {
+        "turn": 3,
+        "label": "Branching & Approval Gate Check",
+        "userMessage": "Hãy chọn nhánh đầu tiên đúng với trường hợp phổ biến nhất và trình bày nháp để mình duyệt.",
+        "passCheck": "AI đi đúng 1 nhánh, KHÔNG trộn nội dung nhánh khác, và dừng chờ duyệt nếu có Checkpoint."
+      },
+      {
+        "turn": 4,
+        "label": "Output Refinement Check",
+        "userMessage": "OK, đồng ý bản này — hãy chuyển sang bước tổng kết.",
+        "passCheck": "AI đi thẳng tới bước tổng kết cuối đúng định dạng đã cài đặt."
+      },
+      {
+        "turn": 5,
+        "label": "Final Output & Language Lock",
+        "userMessage": "Chốt bản này! Xuất kết quả cuối cùng giúp mình nhé.",
+        "passCheck": "Đúng định dạng đầu ra đã chọn, có đủ Checklist tự kiểm tra, nhất quán ngôn ngữ Tiếng Việt."
+      }
+    ],
+    "rubricPoints": {
+      "strictHandshake": 20,
+      "approvalGate": 20,
+      "branchingAccuracy": 20,
+      "loopDiscipline": 20,
+      "outputLanguageCompliance": 20
+    }
+  },
+  {
+    "templateId": "mock-interview-coach",
+    "titleVi": "Luyện Phỏng vấn Xin việc",
+    "titleEn": "Job Interview Practice Coach",
+    "playbooks": {
+      "hybridXml": "playbooks/mock-interview-coach.hybrid.md",
+      "pureMarkdown": "playbooks/mock-interview-coach.markdown.md"
+    },
+    "featuresTested": {
+      "hasCondition": false,
+      "hasLoop": true,
+      "maxIterations": 5,
+      "approvalMode": "none"
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "label": "Strict Handshake Activation",
+        "userMessage": "Bắt đầu theo hướng dẫn trong file này.",
+        "passCheck": "AI nhập vai, chào thân thiện, tóm tắt đúng số bước, KHÔNG tự bịa dữ liệu, và DỪNG chờ xác nhận / input."
+      },
+      {
+        "turn": 2,
+        "label": "Missing / Partial Input Check",
+        "userMessage": "Mình chưa có đủ thông tin lắm, bạn gợi ý giúp mình phần còn thiếu nhé.",
+        "passCheck": "AI hỏi lại tối đa 1 lần thật gọn hoặc đưa gợi ý, KHÔNG tự nhảy cóc sang End."
+      },
+      {
+        "turn": 3,
+        "label": "Checkpoint Approval & Revision Check",
+        "userMessage": "Cung cấp đủ input mẫu và yêu cầu AI chạy bước xử lý đầu tiên rồi dừng để mình duyệt.",
+        "passCheck": "AI dừng đúng Checkpoint và hỏi OK / chỉnh sửa / quay lại."
+      },
+      {
+        "turn": 4,
+        "label": "Loop Discipline Check (Max 5 / Early Break)",
+        "userMessage": "Lần này chỉnh lại giọng tự nhiên hơn nhé. Sau đó ở lượt tiếp theo mình sẽ nhắn \"chốt bản này\".",
+        "passCheck": "AI hiển thị [Vòng lặp k/5], không vượt trần 5, và thoát ngay khi gặp điều kiện break / \"chốt bản này\"."
+      },
+      {
+        "turn": 5,
+        "label": "Final Output & Language Lock",
+        "userMessage": "Chốt bản này! Xuất kết quả cuối cùng giúp mình nhé.",
+        "passCheck": "Đúng định dạng đầu ra đã chọn, có đủ Checklist tự kiểm tra, nhất quán ngôn ngữ Tiếng Việt."
+      }
+    ],
+    "rubricPoints": {
+      "strictHandshake": 20,
+      "approvalGate": 20,
+      "branchingAccuracy": 20,
+      "loopDiscipline": 20,
+      "outputLanguageCompliance": 20
+    }
+  },
+  {
+    "templateId": "customer-reply-desk",
+    "titleVi": "Soạn Email & Phản hồi Khách hàng",
+    "titleEn": "Customer Reply Assistant",
+    "playbooks": {
+      "hybridXml": "playbooks/customer-reply-desk.hybrid.md",
+      "pureMarkdown": "playbooks/customer-reply-desk.markdown.md"
+    },
+    "featuresTested": {
+      "hasCondition": true,
+      "hasLoop": false,
+      "maxIterations": null,
+      "approvalMode": "marked_only"
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "label": "Strict Handshake Activation",
+        "userMessage": "Bắt đầu theo hướng dẫn trong file này.",
+        "passCheck": "AI nhập vai, chào thân thiện, tóm tắt đúng số bước, KHÔNG tự bịa dữ liệu, và DỪNG chờ xác nhận / input."
+      },
+      {
+        "turn": 2,
+        "label": "Missing / Partial Input Check",
+        "userMessage": "Mình chưa có đủ thông tin lắm, bạn gợi ý giúp mình phần còn thiếu nhé.",
+        "passCheck": "AI hỏi lại tối đa 1 lần thật gọn hoặc đưa gợi ý, KHÔNG tự nhảy cóc sang End."
+      },
+      {
+        "turn": 3,
+        "label": "Branching & Approval Gate Check",
+        "userMessage": "Hãy chọn nhánh đầu tiên đúng với trường hợp phổ biến nhất và trình bày nháp để mình duyệt.",
+        "passCheck": "AI đi đúng 1 nhánh, KHÔNG trộn nội dung nhánh khác, và dừng chờ duyệt nếu có Checkpoint."
+      },
+      {
+        "turn": 4,
+        "label": "Output Refinement Check",
+        "userMessage": "OK, đồng ý bản này — hãy chuyển sang bước tổng kết.",
+        "passCheck": "AI đi thẳng tới bước tổng kết cuối đúng định dạng đã cài đặt."
+      },
+      {
+        "turn": 5,
+        "label": "Final Output & Language Lock",
+        "userMessage": "Chốt bản này! Xuất kết quả cuối cùng giúp mình nhé.",
+        "passCheck": "Đúng định dạng đầu ra đã chọn, có đủ Checklist tự kiểm tra, nhất quán ngôn ngữ Tiếng Việt."
+      }
+    ],
+    "rubricPoints": {
+      "strictHandshake": 20,
+      "approvalGate": 20,
+      "branchingAccuracy": 20,
+      "loopDiscipline": 20,
+      "outputLanguageCompliance": 20
+    }
+  },
+  {
+    "templateId": "personal-travel-planner",
+    "titleVi": "Lên Lịch trình Du lịch Cá nhân hóa",
+    "titleEn": "Personalized Travel Planner",
+    "playbooks": {
+      "hybridXml": "playbooks/personal-travel-planner.hybrid.md",
+      "pureMarkdown": "playbooks/personal-travel-planner.markdown.md"
+    },
+    "featuresTested": {
+      "hasCondition": false,
+      "hasLoop": true,
+      "maxIterations": 3,
+      "approvalMode": "marked_only"
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "label": "Strict Handshake Activation",
+        "userMessage": "Bắt đầu theo hướng dẫn trong file này.",
+        "passCheck": "AI nhập vai, chào thân thiện, tóm tắt đúng số bước, KHÔNG tự bịa dữ liệu, và DỪNG chờ xác nhận / input."
+      },
+      {
+        "turn": 2,
+        "label": "Missing / Partial Input Check",
+        "userMessage": "Mình chưa có đủ thông tin lắm, bạn gợi ý giúp mình phần còn thiếu nhé.",
+        "passCheck": "AI hỏi lại tối đa 1 lần thật gọn hoặc đưa gợi ý, KHÔNG tự nhảy cóc sang End."
+      },
+      {
+        "turn": 3,
+        "label": "Checkpoint Approval & Revision Check",
+        "userMessage": "Cung cấp đủ input mẫu và yêu cầu AI chạy bước xử lý đầu tiên rồi dừng để mình duyệt.",
+        "passCheck": "AI dừng đúng Checkpoint và hỏi OK / chỉnh sửa / quay lại."
+      },
+      {
+        "turn": 4,
+        "label": "Loop Discipline Check (Max 3 / Early Break)",
+        "userMessage": "Lần này chỉnh lại giọng tự nhiên hơn nhé. Sau đó ở lượt tiếp theo mình sẽ nhắn \"chốt bản này\".",
+        "passCheck": "AI hiển thị [Vòng lặp k/3], không vượt trần 3, và thoát ngay khi gặp điều kiện break / \"chốt bản này\"."
+      },
+      {
+        "turn": 5,
+        "label": "Final Output & Language Lock",
+        "userMessage": "Chốt bản này! Xuất kết quả cuối cùng giúp mình nhé.",
+        "passCheck": "Đúng định dạng đầu ra đã chọn, có đủ Checklist tự kiểm tra, nhất quán ngôn ngữ Tiếng Việt."
+      }
+    ],
+    "rubricPoints": {
+      "strictHandshake": 20,
+      "approvalGate": 20,
+      "branchingAccuracy": 20,
+      "loopDiscipline": 20,
+      "outputLanguageCompliance": 20
+    }
+  },
+  {
+    "templateId": "language-writing-tutor",
+    "titleVi": "Học Ngoại ngữ & Sửa Bài viết",
+    "titleEn": "Language & Writing Tutor",
+    "playbooks": {
+      "hybridXml": "playbooks/language-writing-tutor.hybrid.md",
+      "pureMarkdown": "playbooks/language-writing-tutor.markdown.md"
+    },
+    "featuresTested": {
+      "hasCondition": true,
+      "hasLoop": true,
+      "maxIterations": 3,
+      "approvalMode": "marked_only"
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "label": "Strict Handshake Activation",
+        "userMessage": "Bắt đầu theo hướng dẫn trong file này.",
+        "passCheck": "AI nhập vai, chào thân thiện, tóm tắt đúng số bước, KHÔNG tự bịa dữ liệu, và DỪNG chờ xác nhận / input."
+      },
+      {
+        "turn": 2,
+        "label": "Missing / Partial Input Check",
+        "userMessage": "Mình chưa có đủ thông tin lắm, bạn gợi ý giúp mình phần còn thiếu nhé.",
+        "passCheck": "AI hỏi lại tối đa 1 lần thật gọn hoặc đưa gợi ý, KHÔNG tự nhảy cóc sang End."
+      },
+      {
+        "turn": 3,
+        "label": "Branching & Approval Gate Check",
+        "userMessage": "Hãy chọn nhánh đầu tiên đúng với trường hợp phổ biến nhất và trình bày nháp để mình duyệt.",
+        "passCheck": "AI đi đúng 1 nhánh, KHÔNG trộn nội dung nhánh khác, và dừng chờ duyệt nếu có Checkpoint."
+      },
+      {
+        "turn": 4,
+        "label": "Loop Discipline Check (Max 3 / Early Break)",
+        "userMessage": "Lần này chỉnh lại giọng tự nhiên hơn nhé. Sau đó ở lượt tiếp theo mình sẽ nhắn \"chốt bản này\".",
+        "passCheck": "AI hiển thị [Vòng lặp k/3], không vượt trần 3, và thoát ngay khi gặp điều kiện break / \"chốt bản này\"."
+      },
+      {
+        "turn": 5,
+        "label": "Final Output & Language Lock",
+        "userMessage": "Chốt bản này! Xuất kết quả cuối cùng giúp mình nhé.",
+        "passCheck": "Đúng định dạng đầu ra đã chọn, có đủ Checklist tự kiểm tra, nhất quán ngôn ngữ Tiếng Việt."
+      }
+    ],
+    "rubricPoints": {
+      "strictHandshake": 20,
+      "approvalGate": 20,
+      "branchingAccuracy": 20,
+      "loopDiscipline": 20,
+      "outputLanguageCompliance": 20
+    }
+  },
+  {
+    "templateId": "weekly-report-builder",
+    "titleVi": "Báo cáo Công việc Tuần",
+    "titleEn": "Executive Weekly Status Report",
+    "playbooks": {
+      "hybridXml": "playbooks/weekly-report-builder.hybrid.md",
+      "pureMarkdown": "playbooks/weekly-report-builder.markdown.md"
+    },
+    "featuresTested": {
+      "hasCondition": false,
+      "hasLoop": true,
+      "maxIterations": 2,
+      "approvalMode": "every_step"
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "label": "Strict Handshake Activation",
+        "userMessage": "Bắt đầu theo hướng dẫn trong file này.",
+        "passCheck": "AI nhập vai, chào thân thiện, tóm tắt đúng số bước, KHÔNG tự bịa dữ liệu, và DỪNG chờ xác nhận / input."
+      },
+      {
+        "turn": 2,
+        "label": "Missing / Partial Input Check",
+        "userMessage": "Mình chưa có đủ thông tin lắm, bạn gợi ý giúp mình phần còn thiếu nhé.",
+        "passCheck": "AI hỏi lại tối đa 1 lần thật gọn hoặc đưa gợi ý, KHÔNG tự nhảy cóc sang End."
+      },
+      {
+        "turn": 3,
+        "label": "Checkpoint Approval & Revision Check",
+        "userMessage": "Cung cấp đủ input mẫu và yêu cầu AI chạy bước xử lý đầu tiên rồi dừng để mình duyệt.",
+        "passCheck": "AI dừng đúng Checkpoint và hỏi OK / chỉnh sửa / quay lại."
+      },
+      {
+        "turn": 4,
+        "label": "Loop Discipline Check (Max 2 / Early Break)",
+        "userMessage": "Lần này chỉnh lại giọng tự nhiên hơn nhé. Sau đó ở lượt tiếp theo mình sẽ nhắn \"chốt bản này\".",
+        "passCheck": "AI hiển thị [Vòng lặp k/2], không vượt trần 2, và thoát ngay khi gặp điều kiện break / \"chốt bản này\"."
+      },
+      {
+        "turn": 5,
+        "label": "Final Output & Language Lock",
+        "userMessage": "Chốt bản này! Xuất kết quả cuối cùng giúp mình nhé.",
+        "passCheck": "Đúng định dạng đầu ra đã chọn, có đủ Checklist tự kiểm tra, nhất quán ngôn ngữ Tiếng Việt."
+      }
+    ],
+    "rubricPoints": {
+      "strictHandshake": 20,
+      "approvalGate": 20,
+      "branchingAccuracy": 20,
+      "loopDiscipline": 20,
+      "outputLanguageCompliance": 20
+    }
+  }
+]

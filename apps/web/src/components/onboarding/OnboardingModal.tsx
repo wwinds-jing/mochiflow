@@ -170,7 +170,7 @@ export function OnboardingModal() {
                   type="button"
                   onClick={closeAndRemember}
                   className="rounded-xl px-4 py-2 text-xs font-extrabold text-white"
-                  style={{ backgroundColor: '#10B981' }}
+                  style={{ backgroundColor: '#047857' }}
                 >
                   {dict.onboarding.done}
                 </button>

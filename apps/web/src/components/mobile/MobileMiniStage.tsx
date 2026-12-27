@@ -116,7 +116,7 @@ export function MobileMiniStage() {
             type="button"
             onClick={startPlaytest}
             className="flex min-h-[36px] items-center gap-1 rounded-xl px-2.5 py-1 text-[11px] font-extrabold text-white"
-            style={{ backgroundColor: '#10B981' }}
+            style={{ backgroundColor: '#047857' }}
           >
             <Play className="h-3 w-3" />
             {dict.playtest.playtestBtn}
