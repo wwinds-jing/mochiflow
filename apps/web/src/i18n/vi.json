@@ -1,0 +1,190 @@
+{
+  "brand": {
+    "subtitle": "Xưởng thiết kế bí kíp AI"
+  },
+  "toolbar": {
+    "projectTitlePlaceholder": "Tên dự án skill...",
+    "newProject": "Mới",
+    "templates": "Mẫu sẵn",
+    "templatesTitle": "Chọn mẫu khởi đầu",
+    "importJson": "Nhập JSON",
+    "exportJson": "Xuất JSON",
+    "undo": "Hoàn tác",
+    "redo": "Làm lại",
+    "view3d": "3D",
+    "view2d": "2D",
+    "centerView": "Căn giữa",
+    "soundOn": "Bật SFX",
+    "soundOff": "Tắt SFX",
+    "settings": "Cài đặt",
+    "previewMd": "Xem .md",
+    "uiLang": "Giao diện",
+    "outputLang": "Ngôn ngữ .md",
+    "savedProjects": "Dự án đã lưu",
+    "deleteProject": "Xóa dự án",
+    "blankProjectTitle": "Quy trình AI mới",
+    "importErrorPrefix": "Không thể nhập file JSON"
+  },
+  "nodes": {
+    "start": {
+      "name": "Bắt đầu",
+      "hint": "Vai trò AI, bối cảnh và lời chào"
+    },
+    "ask_input": {
+      "name": "Hỏi thông tin",
+      "hint": "Xin dữ liệu & tạo Smart Chips"
+    },
+    "ai_action": {
+      "name": "AI xử lý",
+      "hint": "Bước thực thi chính của AI"
+    },
+    "condition": {
+      "name": "Rẽ nhánh",
+      "hint": "Chia 2–5 hướng theo điều kiện"
+    },
+    "loop": {
+      "name": "Vòng lặp",
+      "hint": "Khung lặp có điều kiện ngắt"
+    },
+    "end": {
+      "name": "Kết thúc",
+      "hint": "Tổng kết & định dạng đầu ra"
+    }
+  },
+  "palette": {
+    "title": "Thêm đảo bước",
+    "clickToAdd": "Bấm để thêm vào bản đồ"
+  },
+  "canvas": {
+    "connectingPrompt": "Chọn 1 đảo đích để nối dây từ \"{title}\" (bấm Esc để hủy)",
+    "cancel": "Hủy",
+    "dragHint": "Kéo đảo để sắp xếp · Cuộn để phóng to/thu nhỏ · Bấm + để nối nhanh",
+    "webglFallbackNotice": "Đang dùng chế độ 2D nhẹ nhàng (an toàn cho thiết bị yếu hoặc không hỗ trợ WebGL).",
+    "webglContextLost": "Ngữ cảnh 3D vừa tạm ngắt — đã tự động chuyển sang 2D và giữ nguyên dữ liệu của bạn.",
+    "quickAdd": "Thêm bước sau",
+    "wireAction": "Nối dây",
+    "deleteWire": "Xóa dây nối",
+    "maxPrefix": "Tối đa",
+    "checkpointTag": "Duyệt",
+    "loading3d": "Đang dựng đảo nổi pastel 3D..."
+  },
+  "inspector": {
+    "title": "Chỉnh sửa bước",
+    "close": "Đóng",
+    "emptyTitle": "Chọn một đảo bước",
+    "emptyDesc": "Bấm vào bất kỳ đảo nào trên bản đồ để chỉnh nội dung tiếng Việt, thêm Smart Chips hoặc nối nhánh.",
+    "stepTitle": "Tên bước",
+    "skillName": "Tên file skill",
+    "persona": "Vai trò AI (Persona)",
+    "personaPlaceholder": "Ví dụ: Chuyên gia nội dung tận tâm, viết rõ ràng...",
+    "context": "Bối cảnh & Mục tiêu",
+    "contextPlaceholder": "Quy trình này giúp người dùng giải quyết việc gì?",
+    "greeting": "Lời chào mở đầu (tùy chọn)",
+    "greetingPlaceholder": "Chào bạn! Mình sẽ đồng hành qua các bước...",
+    "initialInputs": "Input dự kiến ở đầu (phân tách bằng dấu phẩy)",
+    "initialInputsPlaceholder": "Ví dụ: Chủ đề, Kênh đăng",
+    "question": "Câu hỏi gửi người dùng",
+    "questionPlaceholder": "AI nên hỏi rõ điều gì ở bước này?",
+    "inputFields": "Danh sách nhãn đầu vào (tạo Smart Chips)",
+    "addField": "Thêm nhãn input",
+    "fieldLabelPlaceholder": "Ví dụ: Đối tượng đọc",
+    "fieldRequired": "Bắt buộc",
+    "example": "Ví dụ minh họa (tùy chọn)",
+    "missingInputStrategy": "Cách xử lý khi nhập thiếu (tùy chọn)",
+    "smartChipsLabel": "Smart Chips có sẵn (bấm để chèn nhanh)",
+    "smartChipsEmpty": "Chưa có đầu vào từ bước trước. Thêm ở Start hoặc Hỏi thông tin nhé.",
+    "instruction": "Hướng dẫn AI thực hiện",
+    "instructionPlaceholder": "Mô tả chi tiết việc AI cần làm...",
+    "qualityCriteria": "Tiêu chí chất lượng (tùy chọn)",
+    "expectedOutput": "Đầu ra mong đợi của bước (tùy chọn)",
+    "requireApproval": "Dừng xin duyệt ở bước này (Checkpoint)",
+    "conditionDesc": "Mô tả điều kiện phân nhánh",
+    "branchesTitle": "Các nhánh điều kiện (2–5 nhánh)",
+    "addBranch": "Thêm nhánh",
+    "branchLabel": "Tên nhánh",
+    "branchCondition": "Khi nào chọn nhánh này?",
+    "branchDefault": "Mặc định / Khác",
+    "branchTarget": "Nối tới bước",
+    "unconnected": "Chưa nối",
+    "wireOnCanvas": "Nối trên bản đồ",
+    "loopMaxIterations": "Số vòng lặp tối đa (1–10)",
+    "loopBreakCondition": "Điều kiện ngắt lặp (Break condition)",
+    "loopBreakPlaceholder": "Ví dụ: Người dùng nhắn \"OK / chốt bản này\"",
+    "loopOnMax": "Khi chạm giới hạn tối đa (tùy chọn)",
+    "loopStepsTitle": "Các bước con bên trong vòng lặp",
+    "addLoopAsk": "Thêm bước Hỏi",
+    "addLoopAction": "Thêm bước AI",
+    "moveUp": "Lên",
+    "moveDown": "Xuống",
+    "endFormatOverride": "Ghi đè định dạng đầu ra (tùy chọn)",
+    "useGlobalFormat": "Dùng cài đặt chung",
+    "finalInstruction": "Hướng dẫn chốt đầu ra cuối",
+    "selfCheckItems": "Checklist tự kiểm tra (mỗi dòng 1 ý)",
+    "closingMessage": "Lời kết gửi người dùng (tùy chọn)",
+    "connectionsTitle": "Kết nối đầu ra",
+    "connectTo": "Nối tới đảo...",
+    "noOutgoing": "Chưa có dây nối đầu ra.",
+    "deleteNode": "Xóa đảo bước này",
+    "cannotDeleteSoleStart": "Không thể xóa đảo Start duy nhất."
+  },
+  "settings": {
+    "title": "Cài đặt Skill (.md)",
+    "subtitle": "5 lớp bảo vệ giúp Web AI bám sát quy trình và không làm tắt.",
+    "outputLanguage": "Ngôn ngữ file .md xuất ra",
+    "outputLanguageNote": "Độc lập hoàn toàn với ngôn ngữ giao diện đang xem.",
+    "langVi": "Tiếng Việt",
+    "langEn": "English",
+    "markupStyle": "Cấu trúc gom cụm .md",
+    "markupHybrid": "Hybrid Semantic XML (Khuyến nghị)",
+    "markupHybridHint": "Dùng thẻ <step>, <condition>, <loop> chống lẫn ranh giới khi nội dung có markdown.",
+    "markupPure": "Markdown thuần",
+    "markupPureHint": "Chỉ dùng tiêu đề và gạch đầu dòng, dễ đọc bằng mắt thường.",
+    "targetAi": "Tối ưu cho Web AI",
+    "tone": "Giọng điệu của AI",
+    "tones": {
+      "professional": "Chuyên nghiệp",
+      "friendly": "Thân thiện & tận tâm",
+      "concise": "Súc tích & thẳng thắn",
+      "creative": "Sáng tạo"
+    },
+    "strictHandshake": "Nghi thức mở đầu bắt buộc (Strict Handshake)",
+    "strictHandshakeHint": "Lượt 1 chỉ chào, tóm tắt quy trình và xin input — cấm tự bịa chạy tắt.",
+    "approvalMode": "Chế độ dừng duyệt (Approval Gate)",
+    "approvalModes": {
+      "every_step": "Dừng duyệt ở mọi bước AI",
+      "marked_only": "Chỉ dừng tại bước đánh dấu Checkpoint",
+      "none": "Chạy liền mạch (chỉ dừng khi hỏi input)"
+    },
+    "outputFormat": "Định dạng đầu ra mặc định",
+    "outputFormats": {
+      "markdown": "Markdown có cấu trúc",
+      "table": "Bảng (Table)",
+      "checklist": "Checklist hành động",
+      "report": "Báo cáo ngắn gọn",
+      "custom": "Tùy chỉnh"
+    },
+    "customOutputFormat": "Mô tả định dạng tùy chỉnh",
+    "includeMetadataHeader": "Gắn header Metadata & model khuyến nghị",
+    "includeQuickStartGuide": "Gắn hướng dẫn kích hoạt nhanh cho user",
+    "author": "Tên tác giả (tùy chọn)",
+    "version": "Phiên bản skill",
+    "recommendedModelHint": "Ghi chú model khuyến nghị (tùy chọn)"
+  },
+  "validator": {
+    "validTitle": "Sơ đồ hợp lệ — sẵn sàng xuất .md",
+    "errorCount": "{count} lỗi cần sửa",
+    "warningCount": "{count} gợi ý nhỏ",
+    "clickToFocus": "Bấm vào từng mục để bay camera tới đúng đảo.",
+    "noIssues": "Bé Mochi đã kiểm tra: đủ Start/End, không nhánh cụt và vòng lặp an toàn!"
+  },
+  "preview": {
+    "title": "Xem trước file Skill .md",
+    "tabMarkdown": "File .md gốc",
+    "tabSelfPolish": "Prompt tự tối ưu (0đ)",
+    "copy": "Sao chép",
+    "copied": "Đã chép!",
+    "download": "Tải file .md",
+    "statsSteps": "{steps} bước · {subSteps} bước lặp · {conditions} rẽ nhánh · {loops} vòng lặp",
+    "validationWarn": "Sơ đồ đang còn {count} lỗi — vẫn xem trước được bản nháp nhưng nên sửa trước khi dùng với AI."
+  }
+}
