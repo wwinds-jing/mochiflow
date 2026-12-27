@@ -1,0 +1,27 @@
+:root {
+  --mf-bg-canvas: #fffbf5;
+  --mf-surface: #ffffff;
+  --mf-surface-soft: #fff4e6;
+  --mf-border-subtle: #efe6da;
+  --mf-ink-primary: #2d2a32;
+  --mf-ink-secondary: #5c5566;
+  --mf-accent-primary: #7c6ae6;
+
+  --mf-node-start: #a7f3d0;
+  --mf-node-ask-input: #bae6fd;
+  --mf-node-ai-action: #ddd6fe;
+  --mf-node-condition: #fed7aa;
+  --mf-node-loop: #fef08a;
+  --mf-node-end: #fecdd3;
+}
+
+/* Reserved tokens for future Cozy Twilight (Dark Pastel) mode */
+[data-theme='twilight'] {
+  --mf-bg-canvas: #1f1b2e;
+  --mf-surface: #2a253d;
+  --mf-surface-soft: #352e4d;
+  --mf-border-subtle: #433a60;
+  --mf-ink-primary: #f7f3ff;
+  --mf-ink-secondary: #c8c0da;
+  --mf-accent-primary: #a594ff;
+}
