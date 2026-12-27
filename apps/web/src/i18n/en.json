@@ -1,0 +1,190 @@
+{
+  "brand": {
+    "subtitle": "AI Playbook Workshop"
+  },
+  "toolbar": {
+    "projectTitlePlaceholder": "Skill project title...",
+    "newProject": "New",
+    "templates": "Templates",
+    "templatesTitle": "Start from a template",
+    "importJson": "Import JSON",
+    "exportJson": "Export JSON",
+    "undo": "Undo",
+    "redo": "Redo",
+    "view3d": "3D",
+    "view2d": "2D",
+    "centerView": "Center",
+    "soundOn": "SFX On",
+    "soundOff": "SFX Off",
+    "settings": "Settings",
+    "previewMd": "Preview .md",
+    "uiLang": "UI",
+    "outputLang": ".md Lang",
+    "savedProjects": "Saved projects",
+    "deleteProject": "Delete project",
+    "blankProjectTitle": "New AI Workflow",
+    "importErrorPrefix": "Could not import JSON"
+  },
+  "nodes": {
+    "start": {
+      "name": "Start",
+      "hint": "AI role, context, and greeting"
+    },
+    "ask_input": {
+      "name": "Ask Input",
+      "hint": "Collect data & create Smart Chips"
+    },
+    "ai_action": {
+      "name": "AI Action",
+      "hint": "Core execution step for the AI"
+    },
+    "condition": {
+      "name": "Condition",
+      "hint": "Branch into 2–5 paths"
+    },
+    "loop": {
+      "name": "Loop",
+      "hint": "Bounded loop container"
+    },
+    "end": {
+      "name": "End",
+      "hint": "Final wrap-up & output format"
+    }
+  },
+  "palette": {
+    "title": "Add step island",
+    "clickToAdd": "Click to drop onto canvas"
+  },
+  "canvas": {
+    "connectingPrompt": "Select a target island to connect from \"{title}\" (press Esc to cancel)",
+    "cancel": "Cancel",
+    "dragHint": "Drag islands to arrange · Scroll to zoom · Click + to quick-add",
+    "webglFallbackNotice": "Using lightweight 2D mode (great for low-power devices or when WebGL is unavailable).",
+    "webglContextLost": "3D context paused — switched automatically to 2D without losing your work.",
+    "quickAdd": "Add next step",
+    "wireAction": "Connect wire",
+    "deleteWire": "Remove wire",
+    "maxPrefix": "Max",
+    "checkpointTag": "Review",
+    "loading3d": "Building pastel 3D islands..."
+  },
+  "inspector": {
+    "title": "Edit Step",
+    "close": "Close",
+    "emptyTitle": "Select an island",
+    "emptyDesc": "Click any island on the map to edit its prompt text, insert Smart Chips, or wire branches.",
+    "stepTitle": "Step title",
+    "skillName": "Skill name",
+    "persona": "AI Persona / Role",
+    "personaPlaceholder": "Example: Attentive content coach who writes clearly...",
+    "context": "Context & Goal",
+    "contextPlaceholder": "What repetitive job does this playbook solve?",
+    "greeting": "Opening greeting hint (optional)",
+    "greetingPlaceholder": "Hi there! I will guide you step by step...",
+    "initialInputs": "Expected initial inputs (comma-separated)",
+    "initialInputsPlaceholder": "Example: Topic, Platform",
+    "question": "Question to ask the user",
+    "questionPlaceholder": "What should the AI ask clearly at this step?",
+    "inputFields": "Input labels (auto-create Smart Chips)",
+    "addField": "Add input label",
+    "fieldLabelPlaceholder": "Example: Target Audience",
+    "fieldRequired": "Required",
+    "example": "Example input (optional)",
+    "missingInputStrategy": "If input is missing (optional)",
+    "smartChipsLabel": "Available Smart Chips (click to insert)",
+    "smartChipsEmpty": "No inputs from earlier steps yet. Add them in Start or Ask Input.",
+    "instruction": "AI Instruction",
+    "instructionPlaceholder": "Describe clearly what the AI should do...",
+    "qualityCriteria": "Quality criteria (optional)",
+    "expectedOutput": "Expected step output (optional)",
+    "requireApproval": "Pause for approval here (Checkpoint)",
+    "conditionDesc": "Branching criteria description",
+    "branchesTitle": "Condition branches (2–5)",
+    "addBranch": "Add branch",
+    "branchLabel": "Branch label",
+    "branchCondition": "When should AI take this branch?",
+    "branchDefault": "Default / Otherwise",
+    "branchTarget": "Route to step",
+    "unconnected": "Not connected",
+    "wireOnCanvas": "Wire on map",
+    "loopMaxIterations": "Max iterations (1–10)",
+    "loopBreakCondition": "Break condition",
+    "loopBreakPlaceholder": "Example: User says \"OK / lock this draft\"",
+    "loopOnMax": "When max iterations reached (optional)",
+    "loopStepsTitle": "Sub-steps inside this loop",
+    "addLoopAsk": "Add Ask step",
+    "addLoopAction": "Add AI step",
+    "moveUp": "Up",
+    "moveDown": "Down",
+    "endFormatOverride": "Override output format (optional)",
+    "useGlobalFormat": "Use global setting",
+    "finalInstruction": "Final synthesis instruction",
+    "selfCheckItems": "Self-check items (one per line)",
+    "closingMessage": "Closing message hint (optional)",
+    "connectionsTitle": "Outgoing connections",
+    "connectTo": "Connect to island...",
+    "noOutgoing": "No outgoing wires yet.",
+    "deleteNode": "Delete this island",
+    "cannotDeleteSoleStart": "Cannot delete the only Start island."
+  },
+  "settings": {
+    "title": "Skill Settings (.md)",
+    "subtitle": "5 guardrail layers so Web AI follows every step without skipping.",
+    "outputLanguage": "Exported .md language",
+    "outputLanguageNote": "Completely independent from the UI language.",
+    "langVi": "Tiếng Việt",
+    "langEn": "English",
+    "markupStyle": "Markdown structure",
+    "markupHybrid": "Hybrid Semantic XML (Recommended)",
+    "markupHybridHint": "Wraps <step>, <condition>, <loop> blocks to protect boundaries.",
+    "markupPure": "Pure Markdown",
+    "markupPureHint": "Headings and bullets only, easier to skim as plain text.",
+    "targetAi": "Optimized for Web AI",
+    "tone": "AI Tone",
+    "tones": {
+      "professional": "Professional",
+      "friendly": "Friendly & attentive",
+      "concise": "Concise & direct",
+      "creative": "Creative"
+    },
+    "strictHandshake": "Strict Handshake Protocol",
+    "strictHandshakeHint": "Turn 1 only greets, summarizes the flow, and asks for input — no skipping ahead.",
+    "approvalMode": "Approval Gate mode",
+    "approvalModes": {
+      "every_step": "Pause after every AI step",
+      "marked_only": "Pause only at marked Checkpoints",
+      "none": "Continuous flow (pause only for inputs)"
+    },
+    "outputFormat": "Default output format",
+    "outputFormats": {
+      "markdown": "Structured Markdown",
+      "table": "Table",
+      "checklist": "Action Checklist",
+      "report": "Short Report",
+      "custom": "Custom"
+    },
+    "customOutputFormat": "Describe custom format",
+    "includeMetadataHeader": "Include metadata & model hint header",
+    "includeQuickStartGuide": "Include quick-start activation guide",
+    "author": "Author (optional)",
+    "version": "Skill version",
+    "recommendedModelHint": "Recommended model note (optional)"
+  },
+  "validator": {
+    "validTitle": "Flow is valid — ready to export .md",
+    "errorCount": "{count} error(s) to fix",
+    "warningCount": "{count} gentle tip(s)",
+    "clickToFocus": "Click any item to focus the camera on that island.",
+    "noIssues": "Mochi checked: Start/End present, no dead ends, and loops are safely bounded!"
+  },
+  "preview": {
+    "title": "Skill .md Preview",
+    "tabMarkdown": "Compiled .md",
+    "tabSelfPolish": "Self-Polish Prompt (Free)",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "download": "Download .md",
+    "statsSteps": "{steps} steps · {subSteps} loop sub-steps · {conditions} branches · {loops} loops",
+    "validationWarn": "Draft has {count} error(s) — you can still inspect it, but fix issues before running in Web AI."
+  }
+}
