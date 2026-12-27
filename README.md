@@ -30,12 +30,12 @@ pnpm format:check   # Kiểm tra định dạng Prettier
 
 ## Bản đồ Git Checkpoint
 
-| Tag | Mốc hoàn thành |
-| :--- | :--- |
-| `cp-01-bootstrap` | Wave 0 — Monorepo skeleton, brand tokens, Docker Compose, CI workflow |
-| `cp-02-engine` | Wave 1 — `packages/skill-engine` hoàn chỉnh + templates VI/EN |
-| `cp-03-studio-3d` | Wave 2 — Desktop 3D Isometric Studio + HUD Inspector + IndexedDB |
-| `cp-04-mobile-pwa` | Wave 3 — Mobile Vertical Step-Card + Mini-Stage 3D + Offline PWA + Handoff |
-| `cp-05-r1-verified` | Wave 4 — Hoàn tất Release 1 sau Testing Loop 2 tầng |
-| `cp-06-r2-backend` | Wave 5 — Release 2 Backend Auth + Cloud Sync + Share + BYOK Proxy |
-| `cp-07-r2-verified` | Wave 6 — Kiểm định toàn hệ thống Release 2 |
+| Tag                 | Mốc hoàn thành                                                             |
+| :------------------ | :------------------------------------------------------------------------- |
+| `cp-01-bootstrap`   | Wave 0 — Monorepo skeleton, brand tokens, Docker Compose, CI workflow      |
+| `cp-02-engine`      | Wave 1 — `packages/skill-engine` hoàn chỉnh + templates VI/EN              |
+| `cp-03-studio-3d`   | Wave 2 — Desktop 3D Isometric Studio + HUD Inspector + IndexedDB           |
+| `cp-04-mobile-pwa`  | Wave 3 — Mobile Vertical Step-Card + Mini-Stage 3D + Offline PWA + Handoff |
+| `cp-05-r1-verified` | Wave 4 — Hoàn tất Release 1 sau Testing Loop 2 tầng                        |
+| `cp-06-r2-backend`  | Wave 5 — Release 2 Backend Auth + Cloud Sync + Share + BYOK Proxy          |
+| `cp-07-r2-verified` | Wave 6 — Kiểm định toàn hệ thống Release 2                                 |
