@@ -1,5 +1,8 @@
 # MochiFlow
 
+[![CI](https://github.com/wwinds-jing/mochiflow/actions/workflows/ci.yml/badge.svg)](https://github.com/wwinds-jing/mochiflow/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 Biến những công việc lặp đi lặp lại thành **một file skill `.md` duy nhất (AI Manual Playbook)** để thả vào Web AI (Gemini, Claude, ChatGPT) đọc và dẫn dắt người dùng từng bước.
 
 - **Live App (Desktop & Mobile PWA)**: https://mochiflow-studio.cloud.run _(URL dự phòng mặc định: https://mochiflow-5ki7t76ryq-as.a.run.app)_
@@ -59,3 +62,7 @@ pnpm format:check   # Kiểm tra định dạng Prettier
 | `cp-05-r1-docs`     |     ✅     | Wave 4 — Lưu trữ trọn bộ tài liệu, báo cáo QA/Eval & ảnh chụp Release 1        |
 | `cp-06-r2-backend`  |     ⏳     | Wave 5 — Release 2 Backend Auth + Cloud Sync + Share/Remix + BYOK Proxy        |
 | `cp-07-r2-verified` |     ⏳     | Wave 6 — Kiểm định toàn hệ thống Release 2                                     |
+
+## Giấy phép
+
+Phát hành theo [MIT License](./LICENSE).
